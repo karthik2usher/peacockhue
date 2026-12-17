@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     images:
       Array.isArray(body.images) && body.images.length > 0
         ? body.images
-        : ["/images/sarees/teal-resham.jpg", "/images/sarees/detail-weave.svg"],
+        : ["/images/sarees/teal-resham.jpg", "/images/sarees/zardozi-macro.jpg"],
     status: "available",
     featured: Boolean(body.featured),
     createdAt: new Date().toISOString(),

@@ -50,7 +50,7 @@ const SEED_DB: DatabaseSchema = {
         "A feather-light pure mulberry silk drape in deep peacock teal, accented with delicate hand-worked resham vines along the border. Designed for effortless daytime elegance.",
       images: [
         "/images/sarees/teal-resham.jpg",
-        "/images/sarees/detail-weave.svg",
+        "/images/sarees/zardozi-macro.jpg",
       ],
       status: "available",
       featured: true,
@@ -82,7 +82,7 @@ const SEED_DB: DatabaseSchema = {
         "A luminous champagne-ivory silk canvas adorned with 140 hours of intricate hand-stitched kasab and freshwater pearl motifs. Crafted under Peacock Hue Exclusives as a singular 1-of-1 statement piece.",
       images: [
         "/images/sarees/ivory-kasab.jpg",
-        "/images/sarees/detail-weave.svg",
+        "/images/sarees/zardozi-macro.jpg",
       ],
       status: "available",
       featured: true,
@@ -114,7 +114,7 @@ const SEED_DB: DatabaseSchema = {
         "Warm terracotta handloom silk featuring subtle lotus buds worked in fine aari needlework along the pallu. Breathable, fluid, and ideal for first-time saree buyers.",
       images: [
         "/images/sarees/terracotta-aari.jpg",
-        "/images/sarees/detail-weave.svg",
+        "/images/sarees/zardozi-macro.jpg",
       ],
       status: "available",
       featured: true,
@@ -146,7 +146,7 @@ const SEED_DB: DatabaseSchema = {
         "Rich emerald katan silk elevated with heirloom-grade dabka and nakshi zardosi along a scalloped pallu—giving royal presence with half the weight of a traditional Kanjivaram.",
       images: [
         "/images/sarees/emerald-zardosi.jpg",
-        "/images/sarees/detail-weave.svg",
+        "/images/sarees/zardozi-macro.jpg",
       ],
       status: "available",
       featured: true,
@@ -178,7 +178,7 @@ const SEED_DB: DatabaseSchema = {
         "Fluid dusty-rose pure crepe silk speckled with hand-twisted mukaish stars and delicate chikankari florals. Effortless to drape in under five minutes.",
       images: [
         "/images/sarees/rose-mukaish.jpg",
-        "/images/sarees/detail-weave.svg",
+        "/images/sarees/zardozi-macro.jpg",
       ],
       status: "available",
       featured: false,
@@ -210,7 +210,7 @@ const SEED_DB: DatabaseSchema = {
         "A contemporary charcoal-noir silk drape illuminated by hand-beaten gold badla motifs—crafted for evening festivities and destination celebrations.",
       images: [
         "/images/sarees/noir-badla.jpg",
-        "/images/sarees/detail-weave.svg",
+        "/images/sarees/zardozi-macro.jpg",
       ],
       status: "sold",
       featured: false,

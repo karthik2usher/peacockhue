@@ -58,7 +58,7 @@ export function SareeDetailClient({
   const images =
     saree.images.length > 0
       ? saree.images
-      : ["/images/sarees/teal-resham.jpg", "/images/sarees/detail-weave.svg"];
+      : ["/images/sarees/teal-resham.jpg", "/images/sarees/zardozi-macro.jpg"];
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const [isFav, setIsFav] = useState(false);

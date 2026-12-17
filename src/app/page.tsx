@@ -41,7 +41,7 @@ export default async function HomePage() {
                 Explore Collectives
               </Link>
               <Link
-                href="/collections?brand=Exclusives"
+                href="/exclusives"
                 className="px-7 py-3.5 rounded-lg border border-[#F5EFE6]/50 text-[#FAF7F2] text-xs uppercase tracking-[0.18em] hover:bg-white/10 transition"
               >
                 Explore Exclusives
@@ -125,7 +125,7 @@ export default async function HomePage() {
           </Link>
 
           <Link
-            href="/collections?brand=Exclusives"
+            href="/exclusives"
             className="group relative rounded-2xl overflow-hidden border border-[#D4AF37]/60 bg-gradient-to-br from-[#2B0F1A] via-[#1C1917] to-[#0F3D3E] text-[#FAF7F2] p-8 flex flex-col justify-between min-h-[260px] hover:border-[#D4AF37] transition"
           >
             <div>

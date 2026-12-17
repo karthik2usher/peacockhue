@@ -29,7 +29,7 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
               </Link>
             </li>
             <li>
-              <Link href="/collections?brand=Exclusives" className="hover:text-white">
+              <Link href="/exclusives" className="hover:text-white">
                 Peacock Hue Exclusives
               </Link>
             </li>

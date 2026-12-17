@@ -86,7 +86,7 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
                   Peacock Hue Collectives
                 </Link>
                 <Link
-                  href="/collections?brand=Exclusives"
+                  href="/exclusives"
                   onClick={() => setShopOpen(false)}
                   className="block px-4 py-2 text-[11px] font-medium text-[#7C2D12] hover:bg-[#F3ECE1]"
                 >
