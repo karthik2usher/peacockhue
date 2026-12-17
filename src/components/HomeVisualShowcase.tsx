@@ -19,10 +19,23 @@ const HERO_SLIDES = [
     bgClass: "bg-gradient-to-br from-[#0F3D3E] via-[#134E4A] to-[#0B2E2F]",
   },
   {
-    badge: "Peacock Hue Exclusives • 140+ Artisan Hours",
-    title: "Heirloom Zardosi, Kasab & Pearl Couture.",
+    badge: "Peacock Hue Collectives • Casual & Festive",
+    title: "Handloom Matka, Crepe & Organza — Ready in 4 Minutes.",
     subtitle:
-      "Royal hand-worked embroidery on pure Katan & Tussar silk—commanding reception & bridesmaid presence at half the weight.",
+      "Curated for 25–35 modern buyers, bridesmaids, and thoughtful gifting—100% pure silk with custom hand embroidery.",
+    ctaLabel: "Browse Collectives",
+    ctaHref: "/collectives",
+    secondaryLabel: "30-Sec AI Stylist",
+    secondaryHref: "#ai-stylist",
+    image: "/images/sarees/rose-mukaish.jpg",
+    accentImage: "/images/sarees/mustard-aari.jpg",
+    bgClass: "bg-gradient-to-br from-[#1C1917] via-[#134E4A] to-[#0B2E2F]",
+  },
+  {
+    badge: "Need Bespoke Couture? • Peacock Hue Exclusives",
+    title: "Step Into Our Royal 140-Hour Hand-Embroidered Vault.",
+    subtitle:
+      "Looking for heirloom Zardosi, Kasab & Pearls or a custom-dyed saree? Explore Peacock Hue Exclusives.",
     ctaLabel: "Enter Exclusives",
     ctaHref: "/exclusives",
     secondaryLabel: "Customise Your Saree",
@@ -30,19 +43,6 @@ const HERO_SLIDES = [
     image: "/images/sarees/crimson-zardosi.jpg",
     accentImage: "/images/sarees/zardozi-macro.jpg",
     bgClass: "bg-gradient-to-br from-[#2B0F1A] via-[#1C1917] to-[#0F3D3E]",
-  },
-  {
-    badge: "Global Atelier • India (INR) & Worldwide (USD)",
-    title: "Bespoke Colour & Embroidery, Shipped Worldwide.",
-    subtitle:
-      "Serving India, USA, Canada, UK, UAE, EU, Australia & New Zealand with insured Envia Standard & Express delivery.",
-    ctaLabel: "Design Your Own Saree",
-    ctaHref: "/customisation",
-    secondaryLabel: "30-Sec AI Stylist",
-    secondaryHref: "#ai-stylist",
-    image: "/images/sarees/ivory-kasab.jpg",
-    accentImage: "/images/sarees/sapphire-kasab.jpg",
-    bgClass: "bg-gradient-to-br from-[#1C1917] via-[#292524] to-[#134E4A]",
   },
 ];
 
@@ -197,7 +197,7 @@ export function VisualColourAndLookbook() {
           {COLOUR_SWATCHES.map((c) => (
             <Link
               key={c.name}
-              href={`/collections`}
+              href="/collectives"
               className="group flex flex-col items-center gap-2 shrink-0"
             >
               <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#D6C7B2] group-hover:border-[#134E4A] group-hover:scale-105 transition shadow-sm">

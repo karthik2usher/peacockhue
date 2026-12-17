@@ -54,7 +54,7 @@ export default function CraftsmanshipPage() {
 
       <div className="text-center">
         <Link
-          href="/collections"
+          href="/collectives"
           className="inline-block px-8 py-3.5 rounded-xl bg-[#134E4A] text-white text-xs uppercase tracking-[0.18em] font-semibold"
         >
           Explore Available 1-of-1 Sarees

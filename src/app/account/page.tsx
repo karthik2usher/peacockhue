@@ -192,8 +192,8 @@ export default function AccountPage() {
           {favSarees.length === 0 ? (
             <p className="text-[#78716C] col-span-full">
               No favourite sarees saved yet.{" "}
-              <Link href="/collections" className="text-[#134E4A] underline">
-                Browse collections
+              <Link href="/collectives" className="text-[#134E4A] underline">
+                Browse Collectives
               </Link>
             </p>
           ) : (
@@ -236,7 +236,7 @@ export default function AccountPage() {
           {cartSarees.length === 0 ? (
             <p className="text-[#78716C]">
               Your saved bag is empty.{" "}
-              <Link href="/collections" className="text-[#134E4A] underline">
+              <Link href="/collectives" className="text-[#134E4A] underline">
                 Explore sarees
               </Link>
             </p>

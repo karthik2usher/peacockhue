@@ -66,10 +66,10 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
             onMouseLeave={() => setShopOpen(false)}
           >
             <Link
-              href="/collections"
+              href="/collectives"
               className="inline-flex items-center gap-1 py-2 hover:text-[#134E4A] transition"
             >
-              Collections
+              Collectives
               <ChevronDown className="w-3.5 h-3.5" />
             </Link>
 
@@ -80,14 +80,7 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
                   onClick={() => setShopOpen(false)}
                   className="block px-4 py-2 text-[11px] font-medium hover:bg-[#F3ECE1] hover:text-[#134E4A]"
                 >
-                  Peacock Hue Collectives
-                </Link>
-                <Link
-                  href="/exclusives"
-                  onClick={() => setShopOpen(false)}
-                  className="block px-4 py-2 text-[11px] font-medium text-[#7C2D12] hover:bg-[#F3ECE1]"
-                >
-                  Peacock Hue Exclusives
+                  All Collectives Sarees
                 </Link>
                 <Link
                   href="/collectives?occasion=Casual+Wear"
@@ -104,14 +97,7 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
                   Festive Silk
                 </Link>
                 <Link
-                  href="/collections"
-                  onClick={() => setShopOpen(false)}
-                  className="block px-4 py-2 text-[11px] hover:bg-[#F3ECE1] hover:text-[#134E4A]"
-                >
-                  Search All Sarees
-                </Link>
-                <Link
-                  href="/collections?status=sold"
+                  href="/collectives?status=sold"
                   onClick={() => setShopOpen(false)}
                   className="block px-4 py-2 text-[11px] text-[#8C6D46] hover:bg-[#F3ECE1]"
                 >
@@ -121,10 +107,10 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
             )}
           </div>
 
-          <Link href="/collectives" className="hover:text-[#134E4A] transition">
-            Collectives
-          </Link>
-          <Link href="/exclusives" className="text-[#7C2D12] font-semibold hover:text-[#134E4A] transition">
+          <Link
+            href="/exclusives"
+            className="px-3 py-1 rounded-full bg-[#2B0F1A] text-[#F3E5AB] border border-[#D4AF37]/50 hover:bg-[#3D1626] transition"
+          >
             Exclusives
           </Link>
 
@@ -230,9 +216,6 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
       {/* Mobile Nav */}
       {menuOpen && (
         <div className="lg:hidden border-t border-[#E5DDD0] bg-[#FAF7F2] px-6 py-4 flex flex-col gap-3 text-xs uppercase tracking-wider">
-          <Link href="/collections" onClick={() => setMenuOpen(false)}>
-            All 1-of-1 Sarees
-          </Link>
           <Link href="/collectives" onClick={() => setMenuOpen(false)}>
             Peacock Hue Collectives
           </Link>
