@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Globe, Menu, X, ChevronDown } from "lucide-react";
+import { Globe, Menu, X, ChevronDown, Heart } from "lucide-react";
 import { useState } from "react";
 import { SUPPORTED_COUNTRIES, type CountryInfo } from "@/lib/pricing";
 
@@ -187,8 +187,16 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
           </Link>
         </nav>
 
-        {/* Geo-IP Country / Currency Switcher */}
-        <div className="flex items-center gap-2">
+        {/* Geo-IP Country / Currency Switcher + Account/Saved */}
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/account"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#D6C7B2] bg-white text-xs text-[#1C1917] hover:border-[#134E4A] transition"
+            title="Account, Saved Bag & Favourites"
+          >
+            <Heart className="w-3.5 h-3.5 text-[#134E4A]" />
+            <span className="hidden sm:inline">Saved / Account</span>
+          </Link>
           <Globe className="w-4 h-4 text-[#8C6D46] hidden sm:block" />
           <select
             aria-label="Select Region & Currency"

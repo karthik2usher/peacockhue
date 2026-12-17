@@ -11,6 +11,8 @@ import {
   CheckCircle2,
   Lock,
   PhoneCall,
+  Heart,
+  ShoppingBag,
 } from "lucide-react";
 import type { Saree } from "@/lib/types";
 import {
@@ -59,6 +61,30 @@ export function SareeDetailClient({
       : ["/images/sarees/teal-resham.jpg", "/images/sarees/detail-weave.svg"];
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const [isFav, setIsFav] = useState(false);
+  const [savedToBag, setSavedToBag] = useState(false);
+
+  function toggleFav() {
+    const list: string[] = JSON.parse(
+      localStorage.getItem("ph_favourites") || "[]"
+    );
+    const next = list.includes(saree.id)
+      ? list.filter((id) => id !== saree.id)
+      : [...list, saree.id];
+    localStorage.setItem("ph_favourites", JSON.stringify(next));
+    setIsFav(next.includes(saree.id));
+  }
+
+  function handleSaveToBag() {
+    const list: string[] = JSON.parse(
+      localStorage.getItem("ph_saved_cart") || "[]"
+    );
+    if (!list.includes(saree.id)) {
+      list.push(saree.id);
+      localStorage.setItem("ph_saved_cart", JSON.stringify(list));
+    }
+    setSavedToBag(true);
+  }
 
   // Per-product add-ons (respects allowFallPico / allowTassels)
   const [fallPico, setFallPico] = useState(false);
@@ -491,6 +517,27 @@ export function SareeDetailClient({
                 >
                   Claim This 1-of-1 Saree •{" "}
                   {formatMoney(liveDisplayTotal, effectiveDisplay.currency)}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveToBag}
+                  className="py-4 px-4 rounded-xl border border-[#D6C7B2] bg-white text-[#1C1917] text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-[#F3ECE1]"
+                  title="Save to Bag"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  {savedToBag ? "Saved" : "Save"}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleFav}
+                  className={`py-4 px-4 rounded-xl border text-xs flex items-center justify-center transition ${
+                    isFav
+                      ? "border-[#134E4A] bg-[#134E4A]/10 text-[#134E4A]"
+                      : "border-[#D6C7B2] bg-white text-[#1C1917]"
+                  }`}
+                  title="Add to Favourites"
+                >
+                  <Heart className={`w-4 h-4 ${isFav ? "fill-current" : ""}`} />
                 </button>
                 {isExclusives && (
                   <Link
