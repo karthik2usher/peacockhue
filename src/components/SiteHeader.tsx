@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Globe, Menu, X, ChevronDown, Heart } from "lucide-react";
 import { useState } from "react";
 import { SUPPORTED_COUNTRIES, type CountryInfo } from "@/lib/pricing";
+import { openBagDrawer } from "@/components/BagDrawer";
 
 export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
   const router = useRouter();
@@ -199,14 +200,15 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
 
         {/* Geo-IP Country / Currency Switcher + Account/Saved */}
         <div className="flex items-center gap-2.5">
-          <Link
-            href="/account"
+          <button
+            type="button"
+            onClick={() => openBagDrawer("bag")}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#D6C7B2] bg-white text-xs text-[#1C1917] hover:border-[#134E4A] transition"
-            title="Account, Saved Bag & Favourites"
+            title="Open Saved Bag & Favourites"
           >
             <Heart className="w-3.5 h-3.5 text-[#134E4A]" />
-            <span className="hidden sm:inline">Saved / Account</span>
-          </Link>
+            <span className="hidden sm:inline">Bag / Saved</span>
+          </button>
           <Globe className="w-4 h-4 text-[#8C6D46] hidden sm:block" />
           <select
             aria-label="Test Visitor Country IP & Currency"

@@ -13,7 +13,12 @@ import {
   PhoneCall,
   Heart,
   ShoppingBag,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Feather,
 } from "lucide-react";
+import { openBagDrawer } from "@/components/BagDrawer";
 import type { Saree } from "@/lib/types";
 import {
   SUPPORTED_COUNTRIES,
@@ -60,9 +65,16 @@ export function SareeDetailClient({
       ? saree.images
       : ["/images/sarees/teal-resham.jpg", "/images/sarees/zardozi-macro.jpg"];
   const [activeIdx, setActiveIdx] = useState(0);
-  const [zoomed, setZoomed] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxZoomed, setLightboxZoomed] = useState(false);
   const [isFav, setIsFav] = useState(false);
   const [savedToBag, setSavedToBag] = useState(false);
+
+  // Blouse custom measurements
+  const [bust, setBust] = useState("");
+  const [waist, setWaist] = useState("");
+  const [sleeveLen, setSleeveLen] = useState("");
+  const [neckStyle, setNeckStyle] = useState("Boat Neck");
 
   function toggleFav() {
     const list: string[] = JSON.parse(
@@ -73,6 +85,7 @@ export function SareeDetailClient({
       : [...list, saree.id];
     localStorage.setItem("ph_favourites", JSON.stringify(next));
     setIsFav(next.includes(saree.id));
+    openBagDrawer("favourites");
   }
 
   function handleSaveToBag() {
@@ -84,6 +97,7 @@ export function SareeDetailClient({
       localStorage.setItem("ph_saved_cart", JSON.stringify(list));
     }
     setSavedToBag(true);
+    openBagDrawer("bag");
   }
 
   // Per-product add-ons (respects allowFallPico / allowTassels)
@@ -264,7 +278,10 @@ export function SareeDetailClient({
             fallPico: saree.allowFallPico && fallPico,
             tassels: saree.allowTassels && tassels,
             blouseStitching,
-            customNotes,
+            customNotes:
+              blouseStitching === "Custom Stitching"
+                ? `${customNotes ? customNotes + " | " : ""}Blouse: Bust ${bust || "-"}, Waist ${waist || "-"}, Sleeve ${sleeveLen || "-"}, Neck ${neckStyle}`
+                : customNotes,
             giftMessage,
           },
           shippingCost: orderSummary.shippingCost,
@@ -293,7 +310,7 @@ export function SareeDetailClient({
         {/* Left Gallery with Macro Zoom & 2nd-Image Dimensions Overlay */}
         <div className="lg:col-span-6 space-y-4">
           <div
-            onClick={() => setZoomed(!zoomed)}
+            onClick={() => setLightboxOpen(true)}
             className={`relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#F3ECE1] border cursor-zoom-in ${
               isExclusives ? "border-[#D4AF37]" : "border-[#E5DDD0]"
             }`}
@@ -301,9 +318,7 @@ export function SareeDetailClient({
             <img
               src={images[activeIdx]}
               alt={saree.title}
-              className={`w-full h-full object-cover transition duration-500 ${
-                zoomed ? "scale-150 cursor-zoom-out" : "scale-100"
-              }`}
+              className="w-full h-full object-cover transition duration-500 hover:scale-105"
             />
 
             {/* Overlay Text on Second Product Image (MoM Section 4) */}
@@ -331,7 +346,7 @@ export function SareeDetailClient({
 
             <div className="absolute bottom-4 right-4 bg-[#1C1917]/80 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5">
               <ZoomIn className="w-3.5 h-3.5" />
-              {zoomed ? "Click to Reset" : "Click for Macro Zoom"}
+              Click for Full-Screen Lightbox
             </div>
           </div>
 
@@ -339,10 +354,7 @@ export function SareeDetailClient({
             {images.map((img, i) => (
               <button
                 key={i}
-                onClick={() => {
-                  setActiveIdx(i);
-                  setZoomed(false);
-                }}
+                onClick={() => setActiveIdx(i)}
                 className={`relative w-20 h-24 rounded-lg overflow-hidden border-2 ${
                   activeIdx === i
                     ? "border-[#134E4A]"
@@ -407,6 +419,20 @@ export function SareeDetailClient({
           <p className="mt-5 text-sm leading-relaxed text-[#44403C]">
             {saree.description}
           </p>
+
+          {/* Drape & Wearability Badges for First-Time Buyers */}
+          <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5EFE6] border border-[#E5DDD0] text-[#134E4A] font-medium">
+              <Feather className="w-3.5 h-3.5" />
+              Drape Time: ~4 mins
+            </span>
+            <span className="px-3 py-1 rounded-full bg-[#F5EFE6] border border-[#E5DDD0] text-[#44403C]">
+              Weight: {saree.weightGrams}g (Feather-light vs. Kanjivaram)
+            </span>
+            <span className="px-3 py-1 rounded-full bg-[#F5EFE6] border border-[#E5DDD0] text-[#44403C]">
+              Pre-pleating Friendly
+            </span>
+          </div>
 
           {/* Specifications */}
           <div className="mt-6 border-t border-b border-[#E5DDD0] py-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -538,6 +564,44 @@ export function SareeDetailClient({
                   />
                 </div>
               </div>
+
+              {blouseStitching === "Custom Stitching" && (
+                <div className="bg-white border border-[#D6C7B2] rounded-lg p-3.5 space-y-2.5 text-xs">
+                  <p className="font-semibold text-[#134E4A] uppercase tracking-wider text-[10px]">
+                    Custom Blouse Measurements (Inches)
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <input
+                      placeholder="Bust (e.g. 34)"
+                      value={bust}
+                      onChange={(e) => setBust(e.target.value)}
+                      className="border border-[#D6C7B2] rounded px-2.5 py-1.5 bg-[#FAF7F2]"
+                    />
+                    <input
+                      placeholder="Waist (e.g. 28)"
+                      value={waist}
+                      onChange={(e) => setWaist(e.target.value)}
+                      className="border border-[#D6C7B2] rounded px-2.5 py-1.5 bg-[#FAF7F2]"
+                    />
+                    <input
+                      placeholder="Sleeve (e.g. 10)"
+                      value={sleeveLen}
+                      onChange={(e) => setSleeveLen(e.target.value)}
+                      className="border border-[#D6C7B2] rounded px-2.5 py-1.5 bg-[#FAF7F2]"
+                    />
+                    <select
+                      value={neckStyle}
+                      onChange={(e) => setNeckStyle(e.target.value)}
+                      className="border border-[#D6C7B2] rounded px-2 py-1.5 bg-[#FAF7F2]"
+                    >
+                      <option>Boat Neck</option>
+                      <option>Deep V-Neck</option>
+                      <option>Sweetheart</option>
+                      <option>Classic Round</option>
+                    </select>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -610,6 +674,62 @@ export function SareeDetailClient({
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Zoomable Lightbox */}
+      {lightboxOpen && (
+        <div className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
+          <div className="w-full max-w-4xl flex items-center justify-between text-white text-xs mb-3">
+            <span>
+              {saree.title} — Image {activeIdx + 1} of {images.length}
+            </span>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setLightboxZoomed(!lightboxZoomed)}
+                className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25"
+              >
+                {lightboxZoomed ? "Reset Zoom" : "Zoom 2x"}
+              </button>
+              <button
+                onClick={() => {
+                  setLightboxOpen(false);
+                  setLightboxZoomed(false);
+                }}
+                className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="relative max-h-[82vh] max-w-3xl overflow-auto rounded-xl">
+            <img
+              src={images[activeIdx]}
+              alt={saree.title}
+              className={`max-h-[80vh] object-contain transition duration-300 ${
+                lightboxZoomed ? "scale-150 cursor-zoom-out" : "scale-100"
+              }`}
+              onClick={() => setLightboxZoomed(!lightboxZoomed)}
+            />
+          </div>
+
+          <div className="mt-4 flex items-center gap-4 text-white">
+            <button
+              onClick={() =>
+                setActiveIdx((activeIdx - 1 + images.length) % images.length)
+              }
+              className="p-2 rounded-full bg-white/15 hover:bg-white/25"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setActiveIdx((activeIdx + 1) % images.length)}
+              className="p-2 rounded-full bg-white/15 hover:bg-white/25"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Checkout Modal (MoM Section 7: Only Standard & Express options) */}
       {checkoutOpen && (

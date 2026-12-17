@@ -147,6 +147,58 @@ export default async function ExclusivesPage() {
         </div>
       </section>
 
+      {/* Split-Screen Story & Craftsmanship Timeline */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-[#E5DDD0] rounded-2xl overflow-hidden">
+          <div className="lg:col-span-5 aspect-[4/5] h-full">
+            <img
+              src="/images/sarees/zardozi-macro.jpg"
+              alt="140+ Hours Artisan Craftsmanship"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-7 p-8 sm:p-10 space-y-6">
+            <div>
+              <span className="text-xs uppercase tracking-[0.2em] text-[#8C6D46]">
+                Why Exclusives Are Priced ₹43k – ₹56k
+              </span>
+              <h2 className="mt-1 font-serif text-3xl text-[#1C1917]">
+                From Raw Pure Silk to 1-of-1 Heirloom
+              </h2>
+            </div>
+            <div className="space-y-4 text-xs border-l-2 border-[#D4AF37] pl-5">
+              <div>
+                <p className="font-semibold text-[#134E4A]">
+                  Week 1 • Pure Silk Certification &amp; Dyeing
+                </p>
+                <p className="text-[#57534E] mt-0.5">
+                  Handloom Katan &amp; Tussar silk tested for purity and custom
+                  dyed in small batches.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-[#134E4A]">
+                  Weeks 2–4 • 140–160 Hours of Karigar Handwork
+                </p>
+                <p className="text-[#57534E] mt-0.5">
+                  Master artisans hand-stitch antique Zardosi, Dabka, Kasab, and
+                  freshwater pearls—zero machine work.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-[#134E4A]">
+                  Final Step • 1-of-1 Authenticity &amp; Keepsake Packaging
+                </p>
+                <p className="text-[#57534E] mt-0.5">
+                  Assigned a singular SKU never repeated again, packed in
+                  unbleached muslin and shipped insured via Envia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Exclusives Product Vault (5 Signature Pieces) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">

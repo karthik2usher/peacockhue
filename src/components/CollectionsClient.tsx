@@ -185,6 +185,42 @@ export function CollectionsClient({
           )}
         </div>
 
+        {/* Quick-Pill Bar for Collectives Buyers */}
+        {!isExclusivesView && (
+          <div className="mt-5 flex flex-wrap gap-2 text-[11px]">
+            <button
+              type="button"
+              onClick={() => {
+                setPriceBand("10to20");
+                setOccasion("All");
+              }}
+              className="px-3.5 py-1.5 rounded-full bg-[#F5EFE6] border border-[#D6C7B2] text-[#134E4A] font-medium hover:bg-[#134E4A] hover:text-white transition"
+            >
+              Under ₹20,000 (Entry Luxury)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOccasion("Festive");
+                setPriceBand("All");
+              }}
+              className="px-3.5 py-1.5 rounded-full bg-[#F5EFE6] border border-[#D6C7B2] text-[#44403C] hover:bg-[#134E4A] hover:text-white transition"
+            >
+              Gifting &amp; Bridesmaids
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOccasion("Casual Wear");
+                setPriceBand("10to20");
+              }}
+              className="px-3.5 py-1.5 rounded-full bg-[#F5EFE6] border border-[#D6C7B2] text-[#44403C] hover:bg-[#134E4A] hover:text-white transition"
+            >
+              First-Time Saree Buyers
+            </button>
+          </div>
+        )}
+
         {/* Cross-Category Multi-Attribute Filter Panel (MoM Section 5) */}
         <div className="mt-6 bg-[#FAF7F2] text-[#1C1917] border border-[#E5DDD0] rounded-xl p-4 space-y-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -369,7 +405,16 @@ export function CollectionsClient({
                   <img
                     src={saree.images[0] || "/images/sarees/teal-resham.jpg"}
                     alt={saree.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    className="w-full h-full object-cover transition duration-500 group-hover:opacity-0"
+                  />
+                  <img
+                    src={
+                      saree.images[1] ||
+                      saree.images[0] ||
+                      "/images/sarees/zardozi-macro.jpg"
+                    }
+                    alt={`${saree.title} embroidery detail`}
+                    className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
                   />
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     <span

@@ -3,6 +3,7 @@ import { readDb } from "@/lib/db";
 import { getActiveCountry } from "@/lib/geo";
 import { SareeCard } from "@/components/SareeCard";
 import { ReviewsSection } from "@/components/ReviewsSection";
+import { SareeStylistQuiz } from "@/components/SareeStylistQuiz";
 import { Sparkles, ShieldCheck, Globe2, Award, Crown } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -125,6 +126,13 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 30-Second AI Saree Stylist Quiz */}
+      <SareeStylistQuiz
+        sarees={db.sarees}
+        countryCode={activeCountry.code}
+        settings={db.settings}
+      />
 
       {/* Subtle Gateway to Peacock Hue Exclusives */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Plus,
@@ -37,6 +38,8 @@ type TabId =
   | "multipliers";
 
 export function AdminDashboardClient({
+  initialRole = "owner",
+  adminEmail = "owner@peacockhue.com",
   initialSarees,
   initialOrders,
   initialCustomers,
@@ -45,6 +48,8 @@ export function AdminDashboardClient({
   initialNotifications,
   initialSettings,
 }: {
+  initialRole?: "owner" | "staff";
+  adminEmail?: string;
   initialSarees: Saree[];
   initialOrders: Order[];
   initialCustomers: Customer[];
@@ -53,7 +58,8 @@ export function AdminDashboardClient({
   initialNotifications: NotificationLog[];
   initialSettings: MultiplierSettings;
 }) {
-  const [role, setRole] = useState<"owner" | "staff">("owner");
+  const router = useRouter();
+  const [role] = useState<"owner" | "staff">(initialRole);
   const [tab, setTab] = useState<TabId>("overview");
 
   const [sarees, setSarees] = useState<Saree[]>(initialSarees);
@@ -106,17 +112,25 @@ export function AdminDashboardClient({
   ]);
   const [newImageUrl, setNewImageUrl] = useState("");
 
-  function handleMultipleFilesUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleMultipleFilesUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files || []);
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          setImageList((prev) => [...prev, reader.result as string]);
+    for (const file of files) {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: form });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.url) {
+          setImageList((prev) => [...prev, data.url]);
         }
-      };
-      reader.readAsDataURL(file);
-    });
+      }
+    }
+    notify(`Uploaded ${files.length} image(s) to cloud storage!`);
+  }
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.refresh();
   }
 
   function notify(msg: string) {
@@ -369,21 +383,15 @@ export function AdminDashboardClient({
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-[#57534E]">Active Role:</span>
-          <select
-            value={role}
-            onChange={(e) => {
-              const nextRole = e.target.value as "owner" | "staff";
-              setRole(nextRole);
-              if (nextRole === "staff" && tab === "multipliers") {
-                setTab("cms");
-              }
-            }}
-            className="bg-white border border-[#D6C7B2] rounded-lg px-3 py-2 font-medium"
+          <span className="px-3 py-1.5 rounded-full bg-[#F5EFE6] border border-[#D6C7B2] text-[#134E4A] font-medium">
+            {adminEmail} ({role.toUpperCase()})
+          </span>
+          <button
+            onClick={handleLogout}
+            className="px-3.5 py-1.5 rounded-lg border border-[#D6C7B2] hover:bg-[#F3ECE1]"
           >
-            <option value="owner">Owner / Super Admin</option>
-            <option value="staff">Staff / Operations</option>
-          </select>
+            Sign Out
+          </button>
         </div>
       </div>
 
