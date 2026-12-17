@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #faf7f2;
+  color: #1c1917;
+}

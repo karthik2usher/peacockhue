@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7B8B8"/>
+      <stop offset="60%" stop-color="#D19A9A"/>
+      <stop offset="100%" stop-color="#B57B7B"/>
+    </linearGradient>
+    <pattern id="mukaish" width="64" height="64" patternUnits="userSpaceOnUse">
+      <circle cx="32" cy="32" r="2.2" fill="#FFF8E7" fill-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#mukaish)"/>
+  <rect x="0" y="810" width="800" height="12" fill="#B08D57"/>
+  <rect x="0" y="834" width="800" height="74" fill="#4A2525" fill-opacity="0.88"/>
+  <text x="400" y="880" text-anchor="middle" fill="#FFF5E1" font-family="Georgia, serif" font-size="22" letter-spacing="8">PEACOCKHUE • CHIKANKARI SILK</text>
+</svg>

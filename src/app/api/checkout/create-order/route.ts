@@ -1,0 +1,105 @@
+import { NextResponse } from "next/server";
+import { readDb, writeDb } from "@/lib/db";
+import { calculateDisplayPrice, normalizeCountryCode } from "@/lib/pricing";
+import { createRazorpayOrder, getEnviaShippingQuote } from "@/lib/integrations";
+
+export async function POST(req: Request) {
+  const body = await req.json();
+  const db = await readDb();
+
+  const sareeIdx = db.sarees.findIndex((s) => s.id === body.sareeId);
+  if (sareeIdx === -1) {
+    return NextResponse.json({ error: "Saree not found." }, { status: 404 });
+  }
+
+  const saree = db.sarees[sareeIdx];
+  const sessionId = String(body.sessionId || `sess_${Date.now()}`);
+
+  if (saree.status === "sold") {
+    return NextResponse.json(
+      { error: "This 1-of-1 saree has already been sold." },
+      { status: 409 }
+    );
+  }
+
+  if (
+    saree.status === "reserved" &&
+    saree.lockedBySession &&
+    saree.lockedBySession !== sessionId &&
+    saree.lockedUntil &&
+    new Date(saree.lockedUntil).getTime() > Date.now()
+  ) {
+    return NextResponse.json(
+      {
+        error:
+          "This 1-of-1 piece is currently reserved in another buyer's checkout (15-minute lock). Please check back shortly.",
+      },
+      { status: 409 }
+    );
+  }
+
+  // Server-side checkout price lock against SHIPPING destination country
+  const shippingCountry = normalizeCountryCode(body.shippingAddress?.countryCode);
+  const price = calculateDisplayPrice(
+    saree.baseInrPrice,
+    shippingCountry,
+    db.settings
+  );
+
+  const shippingQuote = await getEnviaShippingQuote({
+    countryCode: shippingCountry,
+    postalCode: String(body.shippingAddress?.postalCode || ""),
+    weightGrams: saree.weightGrams,
+  });
+
+  const fallPicoCost = body.tailoringOptions?.fallPico
+    ? calculateDisplayPrice(
+        db.settings.fallPicoFeeInr ?? 750,
+        shippingCountry,
+        db.settings
+      ).amount
+    : 0;
+  const tasselsCost = body.tailoringOptions?.tassels
+    ? calculateDisplayPrice(
+        db.settings.tasselsFeeInr ?? 1200,
+        shippingCountry,
+        db.settings
+      ).amount
+    : 0;
+  const addOnCost = fallPicoCost + tasselsCost;
+
+  const totalAmount = price.amount + addOnCost + shippingQuote.cost;
+  const orderNumber = `PH-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+  const razorpay = await createRazorpayOrder({
+    amount: totalAmount,
+    currency: price.currency,
+    receipt: orderNumber,
+  });
+
+  // Apply 15-minute soft lock on this 1-of-1 saree
+  const lockExpires = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+  db.sarees[sareeIdx] = {
+    ...saree,
+    status: "reserved",
+    lockedUntil: lockExpires,
+    lockedBySession: sessionId,
+  };
+  await writeDb(db);
+
+  return NextResponse.json({
+    orderNumber,
+    lockedUntil: lockExpires,
+    pricing: {
+      currency: price.currency,
+      sareeAmount: price.amount,
+      addOnCost,
+      shippingCost: shippingQuote.cost,
+      totalAmount,
+      multiplierApplied: price.multiplierApplied,
+      shippingCountry,
+    },
+    shippingQuote,
+    razorpay,
+  });
+}

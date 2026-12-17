@@ -1,0 +1,494 @@
+import fs from "fs";
+import path from "path";
+import type { DatabaseSchema, Saree } from "./types";
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const DB_PATH = path.join(DATA_DIR, "db.json");
+
+const SEED_DB: DatabaseSchema = {
+  settings: {
+    inrToUsdRate: 85,
+    roundingStepUsd: 5,
+    defaultInternationalMultiplier: 1.45,
+    countryMultipliers: {
+      US: 1.5,
+      CA: 1.5,
+      GB: 1.45,
+      AE: 1.35,
+      EU: 1.45,
+      AU: 1.5,
+    },
+    showSoldArchive: true,
+    fallPicoFeeInr: 750,
+    tasselsFeeInr: 1200,
+  },
+  sarees: [
+    {
+      id: "sar-001",
+      sku: "PH-CAS-101",
+      title: "Midnight Peacock Resham Silk",
+      slug: "midnight-peacock-resham-silk",
+      occasion: "Casual Wear",
+      tier: "Standard",
+      baseInrPrice: 18500,
+      color: "Deep Teal",
+      silkType: "Pure Mulberry Silk",
+      embroideryCraft: "Hand-done Zardozi & Resham Floral Vine",
+      blouseDetails: "1m Pure Silk Unstitched Blouse with embroidered sleeve border",
+      dimensions: "5.5m Saree + 1m Blouse Piece",
+      weightGrams: 520,
+      careInstructions: "Dry clean only. Store wrapped in unbleached muslin.",
+      description:
+        "A feather-light pure mulberry silk drape in deep peacock teal, accented with delicate hand-worked resham vines along the border. Designed for effortless daytime elegance without the weight of heavy bridal weaves.",
+      images: [
+        "/images/sarees/teal-resham.jpg",
+        "/images/sarees/detail-weave.svg",
+      ],
+      status: "available",
+      featured: true,
+      createdAt: "2026-12-01T10:00:00.000Z",
+    },
+    {
+      id: "sar-002",
+      sku: "PH-PTY-201",
+      title: "Ivory Champagne Kasab & Pearl Silk",
+      slug: "ivory-champagne-kasab-pearl-silk",
+      occasion: "Party Wear",
+      tier: "Premium",
+      baseInrPrice: 46500,
+      color: "Ivory Gold",
+      silkType: "Pure Tussar-Gicha Silk Blend",
+      embroideryCraft: "Hand-Embroidered Antique Kasab, French Knots & Freshwater Pearls",
+      blouseDetails: "1m Hand-Embroidered Pure Silk Blouse Piece",
+      dimensions: "5.5m Saree + 1m Blouse Piece",
+      weightGrams: 640,
+      careInstructions: "Professional dry clean only. Avoid direct perfume spray on embroidery.",
+      description:
+        "A luminous champagne-ivory silk canvas adorned with 140 hours of intricate hand-stitched kasab and freshwater pearl motifs. Created as a singular 1-of-1 statement piece for evening receptions and cocktail soirées.",
+      images: [
+        "/images/sarees/ivory-kasab.jpg",
+        "/images/sarees/detail-weave.svg",
+      ],
+      status: "available",
+      featured: true,
+      createdAt: "2026-12-03T10:00:00.000Z",
+    },
+    {
+      id: "sar-003",
+      sku: "PH-CAS-102",
+      title: "Terracotta Lotus Aari Silk",
+      slug: "terracotta-lotus-aari-silk",
+      occasion: "Casual Wear",
+      tier: "Standard",
+      baseInrPrice: 16500,
+      color: "Terracotta Rust",
+      silkType: "Pure Handloom Matka Silk",
+      embroideryCraft: "Fine Kashmiri Aari & Threadwork",
+      blouseDetails: "1m Matching Pure Silk Blouse Piece",
+      dimensions: "5.5m Saree + 1m Blouse Piece",
+      weightGrams: 490,
+      careInstructions: "Dry clean only. Steam iron on reverse.",
+      description:
+        "Warm terracotta handloom silk featuring subtle lotus buds worked in fine aari needlework along the pallu. Breathable, fluid, and tailored for intimate lunches and gallery evenings.",
+      images: [
+        "/images/sarees/terracotta-aari.jpg",
+        "/images/sarees/detail-weave.svg",
+      ],
+      status: "available",
+      featured: true,
+      createdAt: "2026-12-05T10:00:00.000Z",
+    },
+    {
+      id: "sar-004",
+      sku: "PH-PTY-202",
+      title: "Emerald Zardosi Heritage Drape",
+      slug: "emerald-zardosi-heritage-drape",
+      occasion: "Party Wear",
+      tier: "Premium",
+      baseInrPrice: 52000,
+      color: "Emerald Green",
+      silkType: "Pure Katan Mulberry Silk",
+      embroideryCraft: "Hand-Worked Dabka, Nakshi & Cutdana Zardosi",
+      blouseDetails: "1m Richly Embroidered Katan Silk Blouse",
+      dimensions: "5.5m Saree + 1m Blouse Piece",
+      weightGrams: 680,
+      careInstructions: "Dry clean only. Fold with butter paper between motifs.",
+      description:
+        "Rich emerald katan silk elevated with heirloom-grade dabka and nakshi zardosi along a scalloped pallu—giving regal presence with half the weight of a traditional Kanjivaram.",
+      images: [
+        "/images/sarees/emerald-zardosi.jpg",
+        "/images/sarees/detail-weave.svg",
+      ],
+      status: "available",
+      featured: true,
+      createdAt: "2026-12-06T10:00:00.000Z",
+    },
+    {
+      id: "sar-005",
+      sku: "PH-CAS-103",
+      title: "Blush Rose Chikankari & Mukaish Silk",
+      slug: "blush-rose-chikankari-mukaish-silk",
+      occasion: "Casual Wear",
+      tier: "Standard",
+      baseInrPrice: 22000,
+      color: "Dusty Rose",
+      silkType: "Pure Crepe Silk",
+      embroideryCraft: "Hand Shadow-Work Chikankari with Fine Mukaish",
+      blouseDetails: "1m Pure Crepe Silk Blouse Piece",
+      dimensions: "5.5m Saree + 1m Blouse Piece",
+      weightGrams: 460,
+      careInstructions: "Dry clean only.",
+      description:
+        "Fluid dusty-rose pure crepe silk speckled with hand-twisted mukaish stars and delicate chikankari florals. Effortless to drape in under five minutes.",
+      images: [
+        "/images/sarees/rose-mukaish.jpg",
+        "/images/sarees/detail-weave.svg",
+      ],
+      status: "available",
+      featured: false,
+      createdAt: "2026-12-07T10:00:00.000Z",
+    },
+    {
+      id: "sar-006",
+      sku: "PH-PTY-203",
+      title: "Noir & Antique Gold Badla Silk",
+      slug: "noir-antique-gold-badla-silk",
+      occasion: "Party Wear",
+      tier: "Standard",
+      baseInrPrice: 24500,
+      color: "Charcoal Black",
+      silkType: "Pure Organza-Silk",
+      embroideryCraft: "Hand-Beaten Antique Gold Badla & Sequin Work",
+      blouseDetails: "1m Silk-Satin Blouse Piece",
+      dimensions: "5.5m Saree + 1m Blouse Piece",
+      weightGrams: 440,
+      careInstructions: "Dry clean only.",
+      description:
+        "A contemporary charcoal-noir silk drape illuminated by hand-beaten gold badla motifs—crafted for evening festivities and destination celebrations.",
+      images: [
+        "/images/sarees/noir-badla.jpg",
+        "/images/sarees/detail-weave.svg",
+      ],
+      status: "sold",
+      featured: false,
+      createdAt: "2026-11-28T10:00:00.000Z",
+    },
+  ],
+  customers: [
+    {
+      id: "cust-001",
+      name: "Ananya Deshmukh",
+      email: "ananya.deshmukh@example.com",
+      phone: "+91 98201 44512",
+      countryCode: "IN",
+      totalOrders: 2,
+      lifetimeSpendInr: 76500,
+      isVip: true,
+      notes: "Prefers Party Wear in Emerald & Ivory tones. Requests fall & pico on all orders.",
+      lastOrderAt: "2026-12-10T14:20:00.000Z",
+    },
+    {
+      id: "cust-002",
+      name: "Meera Nair",
+      email: "meera.nair@example.com",
+      phone: "+1 415 890 2311",
+      countryCode: "US",
+      totalOrders: 1,
+      lifetimeSpendInr: 24500,
+      isVip: false,
+      notes: "San Francisco buyer. Interested in lightweight Casual Wear silks.",
+      lastOrderAt: "2026-12-08T19:05:00.000Z",
+    },
+  ],
+  orders: [
+    {
+      id: "ord-001",
+      orderNumber: "PH-2026-1001",
+      sareeId: "sar-006",
+      sareeSku: "PH-PTY-203",
+      sareeTitle: "Noir & Antique Gold Badla Silk",
+      sareeImage: "/images/sarees/noir-badla.jpg",
+      customerId: "cust-002",
+      customerName: "Meera Nair",
+      customerEmail: "meera.nair@example.com",
+      customerPhone: "+1 415 890 2311",
+      shippingAddress: {
+        line1: "742 Valencia St, Apt 4B",
+        city: "San Francisco",
+        state: "CA",
+        postalCode: "94110",
+        countryCode: "US",
+        countryName: "United States",
+      },
+      currency: "USD",
+      amountPaid: 435,
+      baseInrPrice: 24500,
+      multiplierApplied: 1.5,
+      addOnCost: 0,
+      shippingCost: 35,
+      tailoringOptions: {
+        fallPico: true,
+        tassels: false,
+        blouseStitching: "Unstitched",
+        customNotes: "Please finish fall & pico before dispatch.",
+        giftMessage: "",
+      },
+      paymentStatus: "paid",
+      razorpayOrderId: "order_demo_1001",
+      razorpayPaymentId: "pay_demo_1001",
+      fulfilmentStatus: "Shipped",
+      tailoringStatus: "Ready for Dispatch",
+      enviaAwb: "ENV-US-8849201",
+      enviaCarrier: "Aramex Express (via Envia)",
+      enviaTrackingUrl: "https://envia.com/tracking?awb=ENV-US-8849201",
+      createdAt: "2026-12-08T19:05:00.000Z",
+    },
+  ],
+  b2bLeads: [
+    {
+      id: "b2b-001",
+      companyName: "Aarohi Boutique London",
+      contactName: "Kavita Sharma",
+      email: "kavita@aarohilondon.co.uk",
+      phone: "+44 7700 900123",
+      country: "United Kingdom",
+      estimatedVolume: "15–20 curated pieces / quarter",
+      interest: "Party Wear Hand-Embroidered Pure Silk",
+      stage: "Lookbook/Quote Sent",
+      followUpDate: "2026-12-20",
+      notes: "Requested private video showcase for Mayfair trunk show.",
+      createdAt: "2026-12-11T11:30:00.000Z",
+    },
+    {
+      id: "b2b-002",
+      companyName: "Zari & Co. Dubai",
+      contactName: "Farah Al-Mansoor",
+      email: "buying@zaridubai.ae",
+      phone: "+971 50 442 8890",
+      country: "UAE",
+      estimatedVolume: "10–15 pieces / festive season",
+      interest: "Premium Range (40k+) Capsule",
+      stage: "New Lead",
+      followUpDate: "2026-12-18",
+      notes: "Reached out via website B2B form.",
+      createdAt: "2026-12-14T09:15:00.000Z",
+    },
+  ],
+  messageThreads: [
+    {
+      id: "msg-001",
+      platform: "Instagram DM",
+      senderName: "Diya Malhotra",
+      handle: "@diya.malhotra",
+      sareeSku: "PH-PTY-201",
+      countryCode: "GB",
+      campaignTag: "IG Reel • Party Wear Kasab",
+      status: "Open",
+      updatedAt: "2026-12-17T08:45:00.000Z",
+      messages: [
+        {
+          id: "m-1",
+          sender: "customer",
+          text: "Hi! Saw your reel on the Ivory Champagne Kasab saree (PH-PTY-201). Is it still available for shipping to London with fall & pico?",
+          timestamp: "2026-12-17T08:45:00.000Z",
+        },
+      ],
+    },
+    {
+      id: "msg-002",
+      platform: "Instagram DM",
+      senderName: "Shruti Iyer",
+      handle: "@shruti_iyer",
+      sareeSku: "PH-CAS-101",
+      countryCode: "IN",
+      campaignTag: "IG Story • Casual Mulberry Drop",
+      status: "Replied",
+      updatedAt: "2026-12-16T18:20:00.000Z",
+      messages: [
+        {
+          id: "m-2",
+          sender: "customer",
+          text: "Love the Midnight Peacock Resham Silk! Can you add handcrafted tassels before shipping to Bengaluru?",
+          timestamp: "2026-12-16T18:10:00.000Z",
+        },
+        {
+          id: "m-3",
+          sender: "atelier",
+          text: "Yes Shruti! You can select Handcrafted Silk Tassels right on the saree page before checkout. It ships in 3–5 days across India.",
+          timestamp: "2026-12-16T18:20:00.000Z",
+        },
+      ],
+    },
+    {
+      id: "msg-003",
+      platform: "Facebook Messenger",
+      senderName: "Neha Kulkarni",
+      handle: "neha.kulkarni.us",
+      sareeSku: "PH-PTY-202",
+      countryCode: "US",
+      campaignTag: "Meta Ad • NRI Festive Capsule",
+      status: "Open",
+      updatedAt: "2026-12-17T06:15:00.000Z",
+      messages: [
+        {
+          id: "m-4",
+          sender: "customer",
+          text: "Hello, how long does delivery take to New Jersey for the Emerald Zardosi saree?",
+          timestamp: "2026-12-17T06:15:00.000Z",
+        },
+      ],
+    },
+  ],
+  notifications: [
+    {
+      id: "notif-001",
+      orderNumber: "PH-2026-1001",
+      customerEmail: "meera.nair@example.com",
+      customerPhone: "+1 415 890 2311",
+      channel: "Email",
+      event: "Shipped (Envia AWB)",
+      summary: "Dispatched via Aramex Express (ENV-US-8849201)",
+      status: "Logged (Demo Mode)",
+      sentAt: "2026-12-09T10:15:00.000Z",
+    },
+  ],
+};
+
+function releaseExpiredLocks(db: DatabaseSchema): {
+  db: DatabaseSchema;
+  changed: boolean;
+} {
+  const now = Date.now();
+  let changed = false;
+
+  db.sarees = db.sarees.map((saree: Saree) => {
+    if (
+      saree.status === "reserved" &&
+      saree.lockedUntil &&
+      new Date(saree.lockedUntil).getTime() <= now
+    ) {
+      changed = true;
+      return {
+        ...saree,
+        status: "available",
+        lockedUntil: null,
+        lockedBySession: null,
+      };
+    }
+    return saree;
+  });
+
+  return { db, changed };
+}
+
+let memoryFallbackDb: DatabaseSchema | null = null;
+
+function ensureLocalDb(): DatabaseSchema {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(DB_PATH)) {
+      fs.writeFileSync(DB_PATH, JSON.stringify(SEED_DB, null, 2), "utf-8");
+      return structuredClone(SEED_DB);
+    }
+    const raw = fs.readFileSync(DB_PATH, "utf-8");
+    const parsed = JSON.parse(raw) as DatabaseSchema;
+    if (!Array.isArray(parsed.messageThreads)) {
+      parsed.messageThreads = structuredClone(SEED_DB.messageThreads);
+    }
+    if (!Array.isArray(parsed.notifications)) {
+      parsed.notifications = structuredClone(SEED_DB.notifications);
+    }
+    return parsed;
+  } catch {
+    if (!memoryFallbackDb) {
+      memoryFallbackDb = structuredClone(SEED_DB);
+    }
+    return memoryFallbackDb;
+  }
+}
+
+function getSupabaseHeaders(supabaseKey: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    apikey: supabaseKey,
+  };
+  // Only legacy eyJ... JWT keys should be sent as Bearer tokens; sb_secret_ keys must use apikey only
+  if (!supabaseKey.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${supabaseKey}`;
+  }
+  return headers;
+}
+
+export async function readDb(): Promise<DatabaseSchema> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (supabaseUrl && supabaseKey) {
+    try {
+      const res = await fetch(
+        `${supabaseUrl}/rest/v1/peacockhue_store?id=eq.main&select=data`,
+        {
+          headers: getSupabaseHeaders(supabaseKey),
+          cache: "no-store",
+        }
+      );
+      if (res.ok) {
+        const rows = (await res.json()) as { data: DatabaseSchema }[];
+        if (rows.length > 0 && rows[0]?.data) {
+          const { db, changed } = releaseExpiredLocks(rows[0].data);
+          if (changed) await writeDb(db);
+          return db;
+        }
+        // Seed Supabase automatically on first run
+        const seeded = structuredClone(SEED_DB);
+        await writeDb(seeded);
+        return seeded;
+      }
+    } catch {
+      // Fall through to local/memory fallback
+    }
+  }
+
+  const local = ensureLocalDb();
+  const { db, changed } = releaseExpiredLocks(local);
+  if (changed) {
+    await writeDb(db);
+  }
+  return db;
+}
+
+export async function writeDb(db: DatabaseSchema): Promise<void> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (supabaseUrl && supabaseKey) {
+    try {
+      await fetch(`${supabaseUrl}/rest/v1/peacockhue_store`, {
+        method: "POST",
+        headers: {
+          ...getSupabaseHeaders(supabaseKey),
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates",
+        },
+        body: JSON.stringify({
+          id: "main",
+          data: db,
+          updated_at: new Date().toISOString(),
+        }),
+      });
+      return;
+    } catch {
+      // Fall through
+    }
+  }
+
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), "utf-8");
+  } catch {
+    memoryFallbackDb = db;
+  }
+}

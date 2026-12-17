@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="60%" stop-color="#1C1917"/>
+      <stop offset="100%" stop-color="#0C0A09"/>
+    </linearGradient>
+    <pattern id="badla" width="76" height="76" patternUnits="userSpaceOnUse">
+      <rect x="34" y="34" width="8" height="8" transform="rotate(45 38 38)" fill="#D4AF37" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#badla)"/>
+  <rect x="0" y="810" width="800" height="14" fill="#D4AF37"/>
+  <rect x="0" y="834" width="800" height="74" fill="#0C0A09" fill-opacity="0.92"/>
+  <text x="400" y="880" text-anchor="middle" fill="#F3E5AB" font-family="Georgia, serif" font-size="22" letter-spacing="8">PEACOCKHUE • NOIR BADLA</text>
+</svg>

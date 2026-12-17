@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="60%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </linearGradient>
+    <pattern id="zardosi" width="84" height="84" patternUnits="userSpaceOnUse">
+      <polygon points="42,16 54,42 42,68 30,42" fill="none" stroke="#E5C158" stroke-opacity="0.34" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#zardosi)"/>
+  <rect x="0" y="810" width="800" height="14" fill="#D4AF37"/>
+  <rect x="0" y="834" width="800" height="74" fill="#022C22" fill-opacity="0.92"/>
+  <text x="400" y="880" text-anchor="middle" fill="#F3E5AB" font-family="Georgia, serif" font-size="22" letter-spacing="8">PEACOCKHUE • KATAN ZARDOSI</text>
+</svg>
