@@ -279,14 +279,24 @@ export function SareeDetailClient({
 
             {/* Overlay Text on Second Product Image (MoM Section 4) */}
             {activeIdx === 1 && (
-              <div className="absolute top-4 left-4 right-4 bg-[#1C1917]/85 backdrop-blur-sm text-[#F5EFE6] border border-[#D4AF37]/50 rounded-xl px-4 py-3 text-xs">
-                <p className="uppercase tracking-[0.18em] text-[#D4AF37] text-[10px] font-semibold">
-                  Saree &amp; Blouse Dimensions
+              <div className="absolute inset-x-4 bottom-16 bg-[#1C1917]/90 backdrop-blur-md text-[#F5EFE6] border border-[#D4AF37]/70 rounded-xl px-5 py-4 shadow-2xl">
+                <p className="uppercase tracking-[0.22em] text-[#D4AF37] text-[10px] font-semibold">
+                  Exact Saree &amp; Blouse Dimensions
                 </p>
-                <p className="mt-1 font-medium">
-                  Saree: {saree.dimensions} • Blouse Piece: {saree.blouseLength} •
-                  Weight: {saree.weightGrams}g
-                </p>
+                <div className="mt-2 grid grid-cols-3 gap-2 text-xs border-t border-[#D4AF37]/25 pt-2">
+                  <div>
+                    <span className="text-[#A8A29E] text-[10px] block">Saree Length</span>
+                    <span className="font-semibold text-white">{saree.dimensions}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#A8A29E] text-[10px] block">Blouse Piece</span>
+                    <span className="font-semibold text-white">{saree.blouseLength}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#A8A29E] text-[10px] block">Net Weight</span>
+                    <span className="font-semibold text-white">{saree.weightGrams}g</span>
+                  </div>
+                </div>
               </div>
             )}
 

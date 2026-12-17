@@ -30,8 +30,11 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
       <div className="bg-[#134E4A] text-[#F5EFE6] text-[11px] py-1.5 px-4 text-center tracking-wide">
         <span>{activeCountry.shippingBanner}</span>
         <span className="hidden sm:inline text-[#D4AF37] ml-2">
-          • {activeCountry.currency}
+          • IP Region: {activeCountry.name} ({activeCountry.currency}) • Shipped via Envia
         </span>
+        <Link href="/policies#shipping" className="ml-3 underline text-[#F3E5AB] hover:text-white">
+          How IP &amp; Shipping Work
+        </Link>
       </div>
 
       {/* Single Clean Navigation Bar */}
@@ -206,7 +209,8 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
           </Link>
           <Globe className="w-4 h-4 text-[#8C6D46] hidden sm:block" />
           <select
-            aria-label="Select Region & Currency"
+            aria-label="Test Visitor Country IP & Currency"
+            title="Test how the site looks from different country IPs"
             disabled={switching}
             value={activeCountry.code}
             onChange={(e) => handleCountryChange(e.target.value)}
@@ -214,7 +218,7 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
           >
             {SUPPORTED_COUNTRIES.map((c) => (
               <option key={c.code} value={c.code}>
-                {c.name} ({c.currency})
+                IP: {c.name} ({c.currency})
               </option>
             ))}
           </select>
