@@ -28,6 +28,16 @@ const COLOUR_SWATCHES = [
   { name: "Midnight Noir", hex: "#1C1917" },
   { name: "Dusty Blush Rose", hex: "#D19A9A" },
   { name: "Antique Mustard Gold", hex: "#B08D57" },
+  { name: "Sapphire Midnight Blue", hex: "#1E3A5F" },
+  { name: "Imperial Wine Maroon", hex: "#4C1D24" },
+  { name: "Sage Pistachio Green", hex: "#84A98C" },
+  { name: "Lavender Plum", hex: "#6D4C7D" },
+  { name: "Coral Peach", hex: "#E07A5F" },
+  { name: "Burnt Tangerine", hex: "#C2410C" },
+  { name: "Champagne Silver", hex: "#D6D3D1" },
+  { name: "Olive Moss", hex: "#4D5D3B" },
+  { name: "Rani Magenta", hex: "#9D174D" },
+  { name: "Slate Charcoal", hex: "#334155" },
 ];
 
 const EMBROIDERY_DESIGNS = [
@@ -173,20 +183,36 @@ export function CustomisationStudioClient({
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* 1. Colour Swatches */}
+              {/* 1. Colour Swatches + Full Colour Wheel Picker */}
               <div>
-                <label className="flex items-center gap-2 font-semibold uppercase tracking-wider text-[#134E4A] mb-3">
-                  <Palette className="w-4 h-4" />
-                  1. Choose Custom Saree Colour ({selectedColor.name})
-                </label>
-                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <label className="flex items-center gap-2 font-semibold uppercase tracking-wider text-[#134E4A]">
+                    <Palette className="w-4 h-4" />
+                    1. Choose Custom Saree Colour ({selectedColor.name})
+                  </label>
+                  <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#D6C7B2] bg-[#FAF7F2] cursor-pointer text-[11px] font-medium hover:border-[#134E4A]">
+                    <span>Pick Any Shade:</span>
+                    <input
+                      type="color"
+                      value={selectedColor.hex}
+                      onChange={(e) =>
+                        setSelectedColor({
+                          name: `Custom Shade (${e.target.value.toUpperCase()})`,
+                          hex: e.target.value,
+                        })
+                      }
+                      className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-6 sm:grid-cols-9 gap-2.5">
                   {COLOUR_SWATCHES.map((c) => (
                     <button
                       type="button"
                       key={c.name}
                       onClick={() => setSelectedColor(c)}
                       title={c.name}
-                      className={`h-10 rounded-lg border-2 transition ${
+                      className={`h-9 rounded-lg border-2 transition ${
                         selectedColor.name === c.name
                           ? "border-[#1C1917] scale-110 shadow-md"
                           : "border-transparent opacity-80 hover:opacity-100"

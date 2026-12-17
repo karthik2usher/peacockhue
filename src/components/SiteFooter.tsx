@@ -18,7 +18,44 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
   }
 
   return (
-    <footer className="bg-[#12080C] text-[#E7E0D6] border-t border-[#D4AF37]/30 mt-20">
+    <footer className="bg-[#12080C] text-[#E7E0D6] border-t border-[#D4AF37]/40 mt-20">
+      {/* Visual Atelier Strip (4-Photo Couture Ribbon) */}
+      <div className="border-b border-[#2D1821] bg-[#180B11] py-8 px-4">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-5 text-center lg:text-left">
+            <span className="text-[10px] uppercase tracking-[0.26em] text-[#D4AF37]">
+              PeacockHue Couture House
+            </span>
+            <h3 className="mt-1 font-serif text-2xl text-white">
+              Woven in India • Draped Across 8 Countries
+            </h3>
+            <p className="mt-1 text-xs text-[#A8A29E]">
+              Every piece is 100% pure silk, hand-embroidered once, and shipped
+              insured via Envia.
+            </p>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-4 gap-3">
+            {[
+              "/images/sarees/teal-resham.jpg",
+              "/images/sarees/crimson-zardosi.jpg",
+              "/images/sarees/ivory-kasab.jpg",
+              "/images/sarees/zardozi-macro.jpg",
+            ].map((img, i) => (
+              <div
+                key={i}
+                className="aspect-[4/3] rounded-xl overflow-hidden border border-[#D4AF37]/40"
+              >
+                <img
+                  src={img}
+                  alt="PeacockHue Craft"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Top Luxury Atelier Newsletter & Private Drop Access */}
       <div className="border-b border-[#2D1821] bg-gradient-to-r from-[#1D0B12] via-[#12080C] to-[#0B2E2F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col lg:flex-row items-center justify-between gap-6">

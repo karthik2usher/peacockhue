@@ -409,6 +409,13 @@ export function SareeDetailClient({
                 1-of-1 Unique Piece
               </span>
             </div>
+            <p className="mt-1.5 text-[11px] text-[#57534E]">
+              <strong>What 1-of-1 means:</strong> Only 1 piece exists worldwide—never
+              restocked or repeated, with a 15-minute checkout reservation lock.{" "}
+              <Link href="/about#guarantee" className="text-[#134E4A] underline">
+                Learn more
+              </Link>
+            </p>
             {saleDisplayPrice && (
               <p className="mt-1 text-xs font-semibold text-[#134E4A]">
                 Special Atelier Offer: Save {discountPct}% on this 1-of-1 piece
