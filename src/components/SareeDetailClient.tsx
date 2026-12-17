@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -129,6 +129,35 @@ export function SareeDetailClient({
   const [shippingMethod, setShippingMethod] = useState<"standard" | "express">(
     "standard"
   );
+  const [liveShippingQuote, setLiveShippingQuote] = useState<{
+    currency: "INR" | "USD";
+    packagedWeightGrams: number;
+    sareeWeightGrams: number;
+    packagingBufferGrams: number;
+    standard: { label: string; cost: number; estimatedDays: string };
+    express: { label: string; cost: number; estimatedDays: string };
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/shipping/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        countryCode,
+        weightGrams: saree.weightGrams,
+        postalCode,
+      }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (active && d?.standard) setLiveShippingQuote(d);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [countryCode, saree.weightGrams, postalCode]);
 
   const [orderSummary, setOrderSummary] = useState<{
     orderNumber: string;
@@ -679,11 +708,20 @@ export function SareeDetailClient({
                   />
                 </div>
 
-                {/* Two Shipping Options Only: Standard & Express */}
+                {/* Two Shipping Options Only: Standard & Express (Envia Weight + 150g Buffer) */}
                 <div className="pt-1 space-y-2">
-                  <span className="block font-semibold text-[#1C1917] uppercase tracking-wider text-[11px]">
-                    Select Shipping Speed (Paid by Customer)
-                  </span>
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-semibold text-[#1C1917] uppercase tracking-wider text-[11px]">
+                      Select Shipping Speed (Envia)
+                    </span>
+                    {liveShippingQuote && (
+                      <span className="text-[10px] text-[#8C6D46]">
+                        Packaged Weight: {liveShippingQuote.sareeWeightGrams}g +{" "}
+                        {liveShippingQuote.packagingBufferGrams}g box ={" "}
+                        <strong>{liveShippingQuote.packagedWeightGrams}g</strong>
+                      </span>
+                    )}
+                  </div>
                   <div className="grid grid-cols-2 gap-3">
                     <button
                       type="button"
@@ -694,10 +732,23 @@ export function SareeDetailClient({
                           : "border-[#D6C7B2] bg-white"
                       }`}
                     >
-                      <p className="font-semibold text-[#1C1917]">Standard</p>
-                      <p className="text-[11px] text-[#57534E]">
-                        Economical •{" "}
-                        {countryCode === "IN" ? "5–7 Days" : "7–10 Days"}
+                      <div className="flex items-center justify-between">
+                        <p className="font-semibold text-[#1C1917]">Standard</p>
+                        {liveShippingQuote && (
+                          <span className="font-semibold text-[#134E4A]">
+                            {formatMoney(
+                              liveShippingQuote.standard.cost,
+                              liveShippingQuote.currency
+                            )}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-[#57534E] mt-0.5">
+                        {liveShippingQuote
+                          ? liveShippingQuote.standard.estimatedDays
+                          : countryCode === "IN"
+                          ? "5–7 Business Days"
+                          : "7–10 Business Days"}
                       </p>
                     </button>
                     <button
@@ -709,10 +760,23 @@ export function SareeDetailClient({
                           : "border-[#D6C7B2] bg-white"
                       }`}
                     >
-                      <p className="font-semibold text-[#1C1917]">Express</p>
-                      <p className="text-[11px] text-[#57534E]">
-                        Fastest Insured •{" "}
-                        {countryCode === "IN" ? "2–3 Days" : "4–6 Days"}
+                      <div className="flex items-center justify-between">
+                        <p className="font-semibold text-[#1C1917]">Express</p>
+                        {liveShippingQuote && (
+                          <span className="font-semibold text-[#134E4A]">
+                            {formatMoney(
+                              liveShippingQuote.express.cost,
+                              liveShippingQuote.currency
+                            )}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-[#57534E] mt-0.5">
+                        {liveShippingQuote
+                          ? liveShippingQuote.express.estimatedDays
+                          : countryCode === "IN"
+                          ? "2–3 Business Days"
+                          : "4–6 Business Days"}
                       </p>
                     </button>
                   </div>
