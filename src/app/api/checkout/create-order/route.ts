@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readDb, writeDb } from "@/lib/db";
-import { calculateDisplayPrice, normalizeCountryCode } from "@/lib/pricing";
+import { calculateDisplayPrice, getCountryInfo, normalizeCountryCode } from "@/lib/pricing";
 import { createRazorpayOrder, getEnviaShippingOptions } from "@/lib/integrations";
 
 export async function POST(req: Request) {
@@ -76,9 +76,26 @@ export async function POST(req: Request) {
           db.settings
         ).amount
       : 0;
-  const addOnCost = fallPicoCost + tasselsCost;
+  const prePleatCost = body.tailoringOptions?.prePleated
+    ? calculateDisplayPrice(1500, shippingCountry, db.settings).amount
+    : 0;
+  const shapewearCost = body.tailoringOptions?.shapewearAddon
+    ? calculateDisplayPrice(1100, shippingCountry, db.settings).amount
+    : 0;
+  const potliCost = body.tailoringOptions?.potliAddon
+    ? calculateDisplayPrice(1450, shippingCountry, db.settings).amount
+    : 0;
+  const addOnCost =
+    fallPicoCost + tasselsCost + prePleatCost + shapewearCost + potliCost;
 
-  const totalAmount = price.amount + addOnCost + selectedShipping.cost;
+  const countryInfo = getCountryInfo(shippingCountry);
+  const ddpDutyCost =
+    body.prepayDdp && shippingCountry !== "IN"
+      ? Math.ceil((price.amount + addOnCost) * countryInfo.ddpRate)
+      : 0;
+
+  const totalAmount =
+    price.amount + addOnCost + ddpDutyCost + selectedShipping.cost;
   const orderNumber = `PH-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
   const razorpay = await createRazorpayOrder({
@@ -104,6 +121,7 @@ export async function POST(req: Request) {
       currency: price.currency,
       sareeAmount: price.amount,
       addOnCost,
+      ddpDutyCost,
       shippingCost: selectedShipping.cost,
       totalAmount,
       multiplierApplied: price.multiplierApplied,

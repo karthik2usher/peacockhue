@@ -61,10 +61,18 @@ export async function POST(req: Request) {
   const safeTailoring: TailoringOptions = {
     fallPico: Boolean(tailoringOptions?.fallPico),
     tassels: Boolean(tailoringOptions?.tassels),
+    tasselStyle: tailoringOptions?.tasselStyle || "Classic Silk Kuchus",
+    prePleated: Boolean(tailoringOptions?.prePleated),
+    shapewearAddon: Boolean(tailoringOptions?.shapewearAddon),
+    potliAddon: Boolean(tailoringOptions?.potliAddon),
     blouseStitching:
       tailoringOptions?.blouseStitching === "Custom Stitching"
         ? "Custom Stitching"
         : "Unstitched",
+    blouseSleeve: tailoringOptions?.blouseSleeve || "Elbow Sleeve",
+    blouseBack: tailoringOptions?.blouseBack || "Dori Tie-Back",
+    isGift: Boolean(tailoringOptions?.isGift),
+    priceFreeGiftSlip: Boolean(tailoringOptions?.priceFreeGiftSlip),
     customNotes: String(tailoringOptions?.customNotes || ""),
     giftMessage: String(tailoringOptions?.giftMessage || ""),
   };
@@ -83,10 +91,36 @@ export async function POST(req: Request) {
         db.settings
       ).amount
     : 0;
-  const addOnCost = fallPicoCost + tasselsCost;
+  const prePleatCost = safeTailoring.prePleated
+    ? calculateDisplayPrice(1500, countryCode, db.settings).amount
+    : 0;
+  const shapewearCost = safeTailoring.shapewearAddon
+    ? calculateDisplayPrice(1100, countryCode, db.settings).amount
+    : 0;
+  const potliCost = safeTailoring.potliAddon
+    ? calculateDisplayPrice(1450, countryCode, db.settings).amount
+    : 0;
+  const addOnCost =
+    fallPicoCost + tasselsCost + prePleatCost + shapewearCost + potliCost;
+
+  const ddpDutyCost =
+    body.prepayDdp && countryCode !== "IN"
+      ? Math.ceil((price.amount + addOnCost) * countryInfo.ddpRate)
+      : 0;
+
+  const ipCountry = normalizeCountryCode(
+    req.headers.get("cf-ipcountry") || req.headers.get("x-vercel-ip-country")
+  );
+  const riskFlag =
+    saree.baseInrPrice >= 40000 &&
+    req.headers.get("cf-ipcountry") &&
+    ipCountry !== countryCode
+      ? `High-Value Mismatch: IP (${ipCountry}) ≠ Shipping (${countryCode})`
+      : null;
 
   const finalShippingCost = Number(shippingCost || 0);
-  const amountPaid = price.amount + addOnCost + finalShippingCost;
+  const amountPaid =
+    price.amount + addOnCost + ddpDutyCost + finalShippingCost;
 
   // Upsert CRM Customer & auto-VIP tagging
   const normalizedEmail = String(customerEmail || "").trim().toLowerCase();
@@ -161,7 +195,10 @@ export async function POST(req: Request) {
     baseInrPrice: saree.baseInrPrice,
     multiplierApplied: price.multiplierApplied,
     addOnCost,
+    ddpDutyCost,
     shippingCost: finalShippingCost,
+    buyerTaxId: body.buyerTaxId ? String(body.buyerTaxId) : undefined,
+    riskFlag,
     tailoringOptions: safeTailoring,
     paymentStatus: "paid",
     razorpayOrderId: String(razorpayOrderId),

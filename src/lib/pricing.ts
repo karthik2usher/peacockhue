@@ -5,6 +5,8 @@ export interface CountryInfo {
   name: string;
   currency: CurrencyCode;
   isEuOrUk: boolean;
+  ddpRate: number;
+  occasionBanner: string;
   shippingBanner: string;
   deliveryEstimate: string;
   customsNote: string;
@@ -16,6 +18,8 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     name: "India",
     currency: "INR",
     isEuOrUk: false,
+    ddpRate: 0,
+    occasionBanner: "Festive & Wedding Season • Express Dispatch Across India",
     shippingBanner: "Tracked Pan-India Delivery via Envia • 3–5 Business Days",
     deliveryEstimate: "3–5 Business Days via Blue Dart / Delhivery",
     customsNote: "Inclusive of GST. Zero hidden charges.",
@@ -25,56 +29,68 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     name: "United States",
     currency: "USD",
     isEuOrUk: false,
+    ddpRate: 0.08,
+    occasionBanner: "USA Summer & Wedding Guest Edit • Express Worldwide",
     shippingBanner: "Express Worldwide Shipping to USA • 5–7 Business Days",
     deliveryEstimate: "5–7 Business Days via Envia / Aramex Express",
     customsNote:
-      "Import duties or local customs taxes, if applicable in the destination country, are borne by the buyer.",
+      "Import duties or local customs taxes, if applicable in the destination country, are borne by the buyer (or prepay via DDP).",
   },
   {
     code: "CA",
     name: "Canada",
     currency: "USD",
     isEuOrUk: false,
+    ddpRate: 0.1,
+    occasionBanner: "Canada Festive & Bridesmaid Capsule • Express Worldwide",
     shippingBanner: "Express Worldwide Shipping to Canada • 5–8 Business Days",
     deliveryEstimate: "5–8 Business Days via Envia / Aramex Express",
     customsNote:
-      "Import duties or local customs taxes, if applicable in Canada, are borne by the buyer.",
+      "Import duties or local customs taxes, if applicable in Canada, are borne by the buyer (or prepay via DDP).",
   },
   {
     code: "GB",
     name: "United Kingdom",
     currency: "USD",
     isEuOrUk: true,
+    ddpRate: 0.12,
+    occasionBanner: "UK Reception & Garden Wedding Edit • Prepay Duties Available",
     shippingBanner: "Express Worldwide Delivery to UK • 5–7 Business Days",
     deliveryEstimate: "5–7 Business Days via Envia / Aramex Express",
     customsNote:
-      "UK VAT & import duties, if applicable upon arrival, are borne by the buyer.",
+      "UK VAT & import duties, if applicable upon arrival, are borne by the buyer (or prepay via DDP).",
   },
   {
     code: "AE",
     name: "United Arab Emirates",
     currency: "USD",
     isEuOrUk: false,
+    ddpRate: 0.05,
+    occasionBanner: "UAE Eid, Ramadan & Festive Edit • 3–4 Day Express",
     shippingBanner: "Express Delivery to UAE • 3–5 Business Days",
     deliveryEstimate: "3–5 Business Days via Envia / Aramex Express",
     customsNote:
-      "UAE customs duties/VAT, if applicable upon arrival, are borne by the buyer.",
+      "UAE customs duties/VAT, if applicable upon arrival, are borne by the buyer (or prepay via DDP).",
   },
   {
     code: "EU",
     name: "European Union",
     currency: "USD",
     isEuOrUk: true,
+    ddpRate: 0.12,
+    occasionBanner: "EU Couture & Destination Wedding Edit • Prepay Duties Available",
     shippingBanner: "Express Worldwide Delivery across EU • 5–8 Business Days",
     deliveryEstimate: "5–8 Business Days via Envia International",
     customsNote:
-      "EU VAT & import duties upon customs clearance are borne by the buyer.",
+      "EU VAT & import duties upon customs clearance are borne by the buyer (or prepay via DDP).",
   },
   {
     code: "AU",
     name: "Australia",
     currency: "USD",
     isEuOrUk: false,
+    ddpRate: 0.1,
+    occasionBanner: "Australia Festive & Celebration Edit • Express Air",
     shippingBanner: "Express Delivery to Australia • 5–8 Business Days",
     deliveryEstimate: "5–8 Business Days via Envia Express",
     customsNote:
@@ -85,6 +101,8 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     name: "New Zealand",
     currency: "USD",
     isEuOrUk: false,
+    ddpRate: 0.1,
+    occasionBanner: "New Zealand Festive & Gifting Edit • Express Air",
     shippingBanner: "Express Delivery to New Zealand • 6–9 Business Days",
     deliveryEstimate: "6–9 Business Days via Envia Express",
     customsNote:

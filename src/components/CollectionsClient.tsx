@@ -35,6 +35,18 @@ export function CollectionsClient({
   const [priceBand, setPriceBand] = useState("All");
   const [availability, setAvailability] = useState(initialStatus || "All");
   const [sortBy, setSortBy] = useState("newest");
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  function toggleCompare(id: string) {
+    setCompareIds((prev) =>
+      prev.includes(id)
+        ? prev.filter((x) => x !== id)
+        : prev.length < 2
+        ? [...prev, id]
+        : [prev[1], id]
+    );
+  }
 
   const uniqueMaterials = useMemo(
     () => Array.from(new Set(sarees.map((s) => s.silkType))),
@@ -76,10 +88,21 @@ export function CollectionsClient({
       if (priceBand === "40plus" && effective < 40000) return false;
 
       if (search.trim()) {
-        const q = search.toLowerCase();
+        const q = search.toLowerCase().trim();
+        // Smart search synonyms & colour-family grouping
+        const synonymMap: Record<string, string[]> = {
+          green: ["emerald", "teal", "sage", "olive"],
+          red: ["crimson", "ruby", "terracotta", "maroon"],
+          blue: ["sapphire", "teal", "indigo", "midnight"],
+          wedding: ["festive", "zardosi", "kasab", "pearl"],
+          cocktail: ["festive", "noir", "badla", "exclusives"],
+          office: ["casual", "matka", "crepe"],
+          lightweight: ["440", "460", "490", "510", "520", "casual"],
+        };
+        const expanded = [q, ...(synonymMap[q] || [])];
         const hay =
-          `${s.title} ${s.sku} ${s.silkType} ${s.embroideryCraft} ${s.color} ${s.pattern} ${s.border}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+          `${s.title} ${s.sku} ${s.silkType} ${s.embroideryCraft} ${s.color} ${s.pattern} ${s.border} ${s.occasion} ${s.brand} ${s.weightGrams}`.toLowerCase();
+        if (!expanded.some((term) => hay.includes(term))) return false;
       }
 
       return true;
@@ -479,14 +502,100 @@ export function CollectionsClient({
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-[#134E4A] font-medium group-hover:underline">
-                      {isSold ? "View Archive →" : "Explore Piece →"}
-                    </span>
+                    <div className="flex flex-col items-end gap-1">
+                      <span className="text-[11px] text-[#134E4A] font-medium group-hover:underline">
+                        {isSold ? "View Archive →" : "Explore Piece →"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          toggleCompare(saree.id);
+                        }}
+                        className={`text-[10px] px-2 py-0.5 rounded border ${
+                          compareIds.includes(saree.id)
+                            ? "bg-[#134E4A] text-white border-[#134E4A]"
+                            : "bg-[#FAF7F2] text-[#57534E] border-[#D6C7B2]"
+                        }`}
+                      >
+                        {compareIds.includes(saree.id) ? "Comparing ✓" : "+ Compare"}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </Link>
             );
           })}
+        </div>
+      )}
+
+      {/* Floating Side-by-Side Compare Bar */}
+      {compareIds.length > 0 && (
+        <div className="fixed bottom-5 left-5 z-40 bg-[#1C1917] text-white border border-[#D4AF37]/60 rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs">
+          <span>{compareIds.length}/2 selected to compare</span>
+          {compareIds.length === 2 && (
+            <button
+              onClick={() => setCompareOpen(true)}
+              className="px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#1C1917] font-semibold"
+            >
+              Compare Now
+            </button>
+          )}
+          <button
+            onClick={() => setCompareIds([])}
+            className="text-[#A8A29E] hover:text-white"
+          >
+            Clear
+          </button>
+        </div>
+      )}
+
+      {/* Side-by-Side Saree Comparison Modal */}
+      {compareOpen && compareIds.length === 2 && (
+        <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+          <div className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl max-w-3xl w-full p-6 space-y-4 text-xs">
+            <div className="flex justify-between items-center border-b border-[#E5DDD0] pb-3">
+              <h3 className="font-serif text-2xl text-[#1C1917]">
+                Side-by-Side Saree Comparison
+              </h3>
+              <button onClick={() => setCompareOpen(false)}>Close ✕</button>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {compareIds.map((id) => {
+                const s = sarees.find((x) => x.id === id);
+                if (!s) return null;
+                const p = calculateDisplayPrice(
+                  s.saleInrPrice || s.baseInrPrice,
+                  countryCode,
+                  settings
+                );
+                return (
+                  <div
+                    key={s.id}
+                    className="bg-white border border-[#E5DDD0] rounded-xl p-4 space-y-2"
+                  >
+                    <img
+                      src={s.images[0]}
+                      alt={s.title}
+                      className="w-full aspect-[4/5] object-cover object-top rounded-lg"
+                    />
+                    <p className="font-serif text-lg text-[#1C1917]">{s.title}</p>
+                    <p className="font-semibold text-[#134E4A]">{p.formatted}</p>
+                    <p><strong>Material:</strong> {s.silkType}</p>
+                    <p><strong>Weight:</strong> {s.weightGrams}g</p>
+                    <p><strong>Border:</strong> {s.border}</p>
+                    <p><strong>Blouse:</strong> {s.blouseType}</p>
+                    <Link
+                      href={`/sarees/${s.slug}`}
+                      className="inline-block mt-2 px-4 py-2 rounded-lg bg-[#134E4A] text-white font-medium"
+                    >
+                      View Saree →
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       )}
     </div>

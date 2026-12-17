@@ -83,18 +83,22 @@ export async function getEnviaShippingOptions(params: {
   countryCode: string;
   postalCode: string;
   weightGrams: number;
+  quantity?: number;
 }): Promise<{
   currency: CurrencyCode;
   sareeWeightGrams: number;
   packagingBufferGrams: number;
   packagedWeightGrams: number;
+  consolidatedSavingsPct: number;
   standard: { label: string; cost: number; estimatedDays: string };
   express: { label: string; cost: number; estimatedDays: string };
 }> {
   const isIndia = params.countryCode === "IN";
-  const sareeWeightGrams = Math.max(350, params.weightGrams || 550);
+  const qty = Math.max(1, params.quantity || 1);
+  const sareeWeightGrams = Math.max(350, params.weightGrams || 550) * qty;
   const packagedWeightGrams = sareeWeightGrams + PACKAGING_BUFFER_GRAMS;
   const weightSlabs500g = Math.ceil(packagedWeightGrams / 500);
+  const consolidatedSavingsPct = qty > 1 ? 35 : 0;
 
   if (isIndia) {
     // Base 500g slab + additional per-500g weight slab
@@ -105,6 +109,7 @@ export async function getEnviaShippingOptions(params: {
       sareeWeightGrams,
       packagingBufferGrams: PACKAGING_BUFFER_GRAMS,
       packagedWeightGrams,
+      consolidatedSavingsPct,
       standard: {
         label: "Standard Delivery (Envia)",
         cost: stdCost,
@@ -137,6 +142,7 @@ export async function getEnviaShippingOptions(params: {
     sareeWeightGrams,
     packagingBufferGrams: PACKAGING_BUFFER_GRAMS,
     packagedWeightGrams,
+    consolidatedSavingsPct,
     standard: {
       label: "Standard International (Envia)",
       cost: z.std + extraSlabs * 8,

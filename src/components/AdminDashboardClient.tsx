@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { formatMoney } from "@/lib/pricing";
 import {
   Plus,
   Trash2,
@@ -783,6 +784,21 @@ export function AdminDashboardClient({
                   <p className="text-[#134E4A] font-medium mt-1">
                     Envia AWB: {o.enviaAwb} ({o.enviaCarrier})
                   </p>
+                  {o.riskFlag && (
+                    <p className="mt-1 inline-block px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-semibold">
+                      Review: {o.riskFlag}
+                    </p>
+                  )}
+                  {(o.ddpDutyCost || 0) > 0 && (
+                    <p className="text-[10px] text-[#57534E] mt-1">
+                      DDP Prepaid Duty: {formatMoney(o.ddpDutyCost || 0, o.currency)}
+                    </p>
+                  )}
+                  {o.buyerTaxId && (
+                    <p className="text-[10px] text-[#57534E]">
+                      Buyer Tax ID: {o.buyerTaxId}
+                    </p>
+                  )}
                   {o.enviaAwb && (
                     <div className="mt-2 flex gap-2">
                       <button

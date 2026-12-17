@@ -47,7 +47,15 @@ export interface MultiplierSettings {
 export interface TailoringOptions {
   fallPico: boolean;
   tassels: boolean;
+  tasselStyle?: "Classic Silk Kuchus" | "Pearl-Drop Tassels" | "Antique Gold Bead Tassels";
+  prePleated?: boolean;
+  shapewearAddon?: boolean;
+  potliAddon?: boolean;
   blouseStitching: "Unstitched" | "Custom Stitching";
+  blouseSleeve?: "Cap Sleeve" | "Elbow Sleeve" | "Sleeveless";
+  blouseBack?: "Dori Tie-Back" | "Keyhole" | "Classic Closed";
+  isGift?: boolean;
+  priceFreeGiftSlip?: boolean;
   customNotes: string;
   giftMessage: string;
 }
@@ -78,7 +86,10 @@ export interface Order {
   baseInrPrice: number;
   multiplierApplied: number;
   addOnCost: number;
+  ddpDutyCost?: number;
   shippingCost: number;
+  buyerTaxId?: string;
+  riskFlag?: string | null;
   tailoringOptions: TailoringOptions;
   paymentStatus: "pending" | "paid" | "failed";
   razorpayOrderId: string;

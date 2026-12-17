@@ -48,9 +48,27 @@ export default async function SareeDetailPage({
     db.settings
   );
 
+  const availableOthers = db.sarees.filter(
+    (s) => s.id !== saree.id && s.status === "available"
+  );
+  const differentColourSameBrand = availableOthers.filter(
+    (s) => s.brand === saree.brand && s.color.toLowerCase() !== saree.color.toLowerCase()
+  );
+  const differentColourAny = availableOthers.filter(
+    (s) => s.color.toLowerCase() !== saree.color.toLowerCase()
+  );
+  const similarSarees = Array.from(
+    new Map(
+      [...differentColourSameBrand, ...differentColourAny, ...availableOthers].map(
+        (s) => [s.id, s]
+      )
+    ).values()
+  ).slice(0, 4);
+
   return (
     <SareeDetailClient
       saree={saree}
+      similarSarees={similarSarees}
       baseDisplayPrice={baseDisplayPrice}
       saleDisplayPrice={saleDisplayPrice}
       fallPicoPrice={fallPicoPrice}

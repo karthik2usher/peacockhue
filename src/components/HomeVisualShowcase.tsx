@@ -237,6 +237,9 @@ export function VisualColourAndLookbook() {
                 alt={item.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
               />
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1C1917] text-[10px] font-semibold shadow">
+                • Shop This Drape
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
                   {item.label}

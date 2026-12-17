@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { GdprBanner } from "@/components/GdprBanner";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { BagDrawer } from "@/components/BagDrawer";
+import { StylistPopupModal } from "@/components/StylistPopupModal";
 
 export const metadata: Metadata = {
   title: "PeacockHue | Pure Silk Hand-Embroidered 1-of-1 Sarees",
@@ -27,6 +28,7 @@ export default async function RootLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter activeCountry={activeCountry} />
         <BagDrawer countryCode={activeCountry.code} />
+        <StylistPopupModal countryCode={activeCountry.code} />
         <FloatingWhatsApp />
         <GdprBanner showForRegion={activeCountry.isEuOrUk} />
       </body>

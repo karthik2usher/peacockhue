@@ -14,6 +14,7 @@ import {
 import { useState } from "react";
 import { SUPPORTED_COUNTRIES, type CountryInfo } from "@/lib/pricing";
 import { openBagDrawer } from "@/components/BagDrawer";
+import { openStylistPopup } from "@/components/StylistPopupModal";
 
 export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
   const router = useRouter();
@@ -57,12 +58,12 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
       </div>
 
       {/* Main Luxury Navigation Row (Centered Brand Crest + Split Nav) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-24 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Mobile Toggle + Desktop Left Links */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 sm:gap-6">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden p-2 text-[#1C1917]"
+            className="lg:hidden p-2 -ml-1 text-[#1C1917] rounded-lg hover:bg-[#F3ECE1]"
             aria-label="Toggle Menu"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -150,11 +151,11 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
         </div>
 
         {/* Center: Luxury Brand Crest */}
-        <Link href="/" className="flex flex-col items-center text-center group">
-          <span className="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-[#1C1917] font-semibold group-hover:text-[#134E4A] transition">
+        <Link href="/" className="flex flex-col items-center text-center group min-w-0">
+          <span className="font-serif text-lg sm:text-3xl tracking-[0.15em] sm:tracking-[0.22em] text-[#1C1917] font-semibold group-hover:text-[#134E4A] transition truncate">
             PEACOCKHUE
           </span>
-          <div className="flex items-center gap-2 mt-0.5">
+          <div className="hidden sm:flex items-center gap-2 mt-0.5">
             <span className="h-[1px] w-4 bg-[#B08D57]" />
             <span className="text-[9px] tracking-[0.26em] uppercase text-[#8C6D46]">
               Pure Silk • One Design, One Colour
@@ -264,9 +265,44 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
         </div>
       </div>
 
+      {/* Mobile Quick-Access Bar */}
+      <div className="lg:hidden border-t border-[#EAE2D6] bg-[#FAF7F2] px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-[11px] font-medium">
+        <Link
+          href="/collectives"
+          className="shrink-0 px-3 py-1 rounded-full bg-white border border-[#D6C7B2] text-[#1C1917]"
+        >
+          Collectives
+        </Link>
+        <Link
+          href="/exclusives"
+          className="shrink-0 px-3 py-1 rounded-full bg-[#2B0F1A] text-[#F3E5AB] border border-[#D4AF37]/60"
+        >
+          Exclusives
+        </Link>
+        <Link
+          href="/customisation"
+          className="shrink-0 px-3 py-1 rounded-full bg-white border border-[#D6C7B2] text-[#1C1917]"
+        >
+          Customise
+        </Link>
+        <button
+          type="button"
+          onClick={openStylistPopup}
+          className="shrink-0 px-3 py-1 rounded-full bg-[#134E4A] text-white"
+        >
+          AI Stylist
+        </button>
+        <Link
+          href="/track"
+          className="shrink-0 px-3 py-1 rounded-full bg-white border border-[#D6C7B2] text-[#1C1917]"
+        >
+          Track Order
+        </Link>
+      </div>
+
       {/* Mobile Nav */}
       {menuOpen && (
-        <div className="lg:hidden border-t border-[#E5DDD0] bg-[#FAF7F2] px-6 py-5 flex flex-col gap-3.5 text-xs uppercase tracking-wider">
+        <div className="lg:hidden border-t border-[#E5DDD0] bg-[#FAF7F2] px-6 py-5 flex flex-col gap-3.5 text-xs uppercase tracking-wider max-h-[75vh] overflow-y-auto">
           <Link href="/collectives" onClick={() => setMenuOpen(false)}>
             Peacock Hue Collectives
           </Link>
@@ -279,6 +315,25 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
           </Link>
           <Link href="/customisation" onClick={() => setMenuOpen(false)}>
             Customise Your Saree
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              openStylistPopup();
+            }}
+            className="text-left text-[#134E4A] font-semibold uppercase tracking-wider"
+          >
+            30-Sec AI Saree Stylist
+          </button>
+          <Link href="/track" onClick={() => setMenuOpen(false)}>
+            Track Order &amp; Certificate
+          </Link>
+          <Link href="/account" onClick={() => setMenuOpen(false)}>
+            My Account &amp; Saved Measurements
+          </Link>
+          <Link href="/returns" onClick={() => setMenuOpen(false)}>
+            Returns &amp; Claim Portal
           </Link>
           <Link href="/about" onClick={() => setMenuOpen(false)}>
             About Us • How We Work • Why Us

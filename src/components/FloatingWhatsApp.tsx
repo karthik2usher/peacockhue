@@ -1,27 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { MessageCircle, X, Send, Sparkles } from "lucide-react";
+import { openStylistPopup } from "@/components/StylistPopupModal";
 
 export function FloatingWhatsApp() {
   const [open, setOpen] = useState(false);
+  const [isOnline, setIsOnline] = useState(true);
   const [message, setMessage] = useState(
-    "Hi PeacockHue! I'd like help choosing a 1-of-1 pure silk saree."
+    "Hi PeacockHue! I'd like help choosing a pure silk saree."
   );
+
+  useEffect(() => {
+    // Check Bengaluru studio hours (10 AM – 7 PM IST)
+    const now = new Date();
+    const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+    const istMinutes = (utcMinutes + 330) % 1440;
+    const istHour = Math.floor(istMinutes / 60);
+    setIsOnline(istHour >= 10 && istHour < 19);
+  }, []);
 
   const whatsappUrl = `https://wa.me/919800000000?text=${encodeURIComponent(
     message
   )}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
       {open && (
-        <div className="mb-3 w-80 bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl shadow-2xl overflow-hidden text-xs">
+        <div className="mb-1 w-80 bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl shadow-2xl overflow-hidden text-xs">
           <div className="bg-[#134E4A] text-white px-4 py-3 flex items-center justify-between">
             <div>
-              <p className="font-serif text-sm">PeacockHue Stylist</p>
+              <p className="font-serif text-sm">PeacockHue Concierge</p>
               <p className="text-[10px] text-[#D4AF37]">
-                Instant Auto-Response • Quick Support
+                {isOnline
+                  ? "• Bengaluru Stylists Online Now"
+                  : "• Replies at 10:00 AM IST"}
               </p>
             </div>
             <button onClick={() => setOpen(false)} aria-label="Close WhatsApp">
@@ -52,6 +65,15 @@ export function FloatingWhatsApp() {
           </div>
         </div>
       )}
+
+      {/* Quick 30-Sec AI Stylist Popup Trigger */}
+      <button
+        onClick={() => openStylistPopup()}
+        className="px-4 py-2.5 rounded-full bg-[#2B0F1A] text-[#F3E5AB] border border-[#D4AF37]/70 shadow-xl text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 hover:scale-105 transition"
+      >
+        <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+        30-Sec AI Stylist
+      </button>
 
       <button
         onClick={() => setOpen(!open)}

@@ -20,7 +20,15 @@ export default function AccountPage() {
   const [cartIds, setCartIds] = useState<string[]>([]);
   const [sarees, setSarees] = useState<Saree[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
-  const [tab, setTab] = useState<"favourites" | "cart" | "orders">("favourites");
+  const [tab, setTab] = useState<"favourites" | "cart" | "orders" | "profile">("favourites");
+
+  // Saved Blouse Measurements & Multi-Address Book
+  const [savedBust, setSavedBust] = useState("");
+  const [savedWaist, setSavedWaist] = useState("");
+  const [savedSleeve, setSavedSleeve] = useState("");
+  const [savedIndiaAddr, setSavedIndiaAddr] = useState("");
+  const [savedIntlAddr, setSavedIntlAddr] = useState("");
+  const [profileSavedMsg, setProfileSavedMsg] = useState("");
 
   useEffect(() => {
     const savedUser = localStorage.getItem("ph_customer_user");
@@ -34,7 +42,58 @@ export default function AccountPage() {
 
     setFavIds(JSON.parse(localStorage.getItem("ph_favourites") || "[]"));
     setCartIds(JSON.parse(localStorage.getItem("ph_saved_cart") || "[]"));
+    const bm = JSON.parse(localStorage.getItem("ph_blouse_profile") || "{}");
+    setSavedBust(bm.bust || "");
+    setSavedWaist(bm.waist || "");
+    setSavedSleeve(bm.sleeve || "");
+    setSavedIndiaAddr(bm.indiaAddr || "");
+    setSavedIntlAddr(bm.intlAddr || "");
   }, []);
+
+  function saveBlouseAndAddresses(e: React.FormEvent) {
+    e.preventDefault();
+    localStorage.setItem(
+      "ph_blouse_profile",
+      JSON.stringify({
+        bust: savedBust,
+        waist: savedWaist,
+        sleeve: savedSleeve,
+        indiaAddr: savedIndiaAddr,
+        intlAddr: savedIntlAddr,
+      })
+    );
+    setProfileSavedMsg("Measurements & addresses saved!");
+    setTimeout(() => setProfileSavedMsg(""), 3000);
+  }
+
+  function handleGdprExport() {
+    const payload = {
+      user,
+      orders,
+      blouseProfile: JSON.parse(localStorage.getItem("ph_blouse_profile") || "{}"),
+      favourites: favIds,
+      exportedAt: new Date().toISOString(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "peacockhue-my-data.json";
+    a.click();
+  }
+
+  function handleGdprDelete() {
+    localStorage.removeItem("ph_customer_user");
+    localStorage.removeItem("ph_blouse_profile");
+    localStorage.removeItem("ph_favourites");
+    localStorage.removeItem("ph_saved_cart");
+    setUser(null);
+    setFavIds([]);
+    setCartIds([]);
+    setOrders([]);
+  }
 
   async function loadAccountData(email: string) {
     const res = await fetch(
@@ -184,6 +243,17 @@ export default function AccountPage() {
           <Package className="w-3.5 h-3.5" />
           My Orders ({orders.length})
         </button>
+        <button
+          onClick={() => setTab("profile")}
+          className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-medium ${
+            tab === "profile"
+              ? "bg-[#134E4A] text-white"
+              : "bg-white border border-[#E5DDD0]"
+          }`}
+        >
+          <User className="w-3.5 h-3.5" />
+          Measurements, Addresses &amp; GDPR
+        </button>
       </div>
 
       {/* Tab Content */}
@@ -311,6 +381,86 @@ export default function AccountPage() {
               </div>
             ))
           )}
+        </div>
+      )}
+
+      {tab === "profile" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+          <form
+            onSubmit={saveBlouseAndAddresses}
+            className="bg-white border border-[#E5DDD0] rounded-2xl p-6 space-y-3"
+          >
+            <h3 className="font-serif text-xl text-[#1C1917]">
+              Saved Blouse Measurements &amp; Multi-Address Book
+            </h3>
+            {profileSavedMsg && (
+              <p className="text-[#134E4A] font-semibold">{profileSavedMsg}</p>
+            )}
+            <div className="grid grid-cols-3 gap-2">
+              <input
+                placeholder="Bust (in)"
+                value={savedBust}
+                onChange={(e) => setSavedBust(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-2.5 py-2 bg-[#FAF7F2]"
+              />
+              <input
+                placeholder="Waist (in)"
+                value={savedWaist}
+                onChange={(e) => setSavedWaist(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-2.5 py-2 bg-[#FAF7F2]"
+              />
+              <input
+                placeholder="Sleeve (in)"
+                value={savedSleeve}
+                onChange={(e) => setSavedSleeve(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-2.5 py-2 bg-[#FAF7F2]"
+              />
+            </div>
+            <input
+              placeholder="Saved India Address (for gifting)"
+              value={savedIndiaAddr}
+              onChange={(e) => setSavedIndiaAddr(e.target.value)}
+              className="w-full border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+            />
+            <input
+              placeholder="Saved International Address (US/UK/UAE/etc.)"
+              value={savedIntlAddr}
+              onChange={(e) => setSavedIntlAddr(e.target.value)}
+              className="w-full border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+            />
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-xl bg-[#134E4A] text-white font-semibold"
+            >
+              Save Profile
+            </button>
+          </form>
+
+          <div className="bg-white border border-[#E5DDD0] rounded-2xl p-6 space-y-4">
+            <h3 className="font-serif text-xl text-[#1C1917]">
+              EU / UK GDPR Data Controls
+            </h3>
+            <p className="text-[#57534E] leading-relaxed">
+              Export all your saved PeacockHue data as JSON or permanently clear
+              your local browser profile &amp; saved items in one click.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleGdprExport}
+                className="px-4 py-2.5 rounded-xl border border-[#134E4A] text-[#134E4A] font-semibold"
+              >
+                Download My Data (JSON)
+              </button>
+              <button
+                type="button"
+                onClick={handleGdprDelete}
+                className="px-4 py-2.5 rounded-xl border border-red-300 text-red-700 font-semibold"
+              >
+                Delete My Saved Data
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

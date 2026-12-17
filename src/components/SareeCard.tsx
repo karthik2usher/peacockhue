@@ -69,6 +69,18 @@ export function SareeCard({
           </span>
         </div>
 
+        {/* Saree Details & Dimensions Overlay on Image */}
+        {!isSold && !isReserved && (
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent pt-8 pb-2.5 px-3 text-white">
+            <p className="text-[11px] font-medium text-[#F3E5AB] truncate">
+              {saree.embroideryCraft}
+            </p>
+            <p className="text-[10px] text-white/90 truncate mt-0.5">
+              {saree.dimensions} • {saree.weightGrams}g • {saree.blouseLength} Blouse
+            </p>
+          </div>
+        )}
+
         {isSold && (
           <div className="absolute inset-0 bg-black/45 flex items-center justify-center">
             <span className="px-4 py-1.5 border border-[#F3E5AB] text-[#F3E5AB] text-xs uppercase tracking-[0.2em] bg-[#1C1917]/80">

@@ -8,7 +8,8 @@ import {
   HeroVisualCarousel,
   VisualColourAndLookbook,
 } from "@/components/HomeVisualShowcase";
-import { Sparkles, ShieldCheck, Globe2, Award, Crown } from "lucide-react";
+import { StylistPopupTrigger } from "@/components/StylistPopupModal";
+import { Sparkles, ShieldCheck, Globe2, Award, Crown, Palette, PackageSearch } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,35 @@ export default async function HomePage() {
     <div>
       {/* Interactive Full-Bleed Hero Carousel */}
       <HeroVisualCarousel />
+
+      {/* Country-Specific Occasion & 30-Sec Stylist Bar */}
+      <section className="border-b border-[#D6C7B2] bg-[#FAF7F2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs text-[#1C1917]">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#134E4A] text-white text-[10px] uppercase tracking-wider font-semibold">
+              {activeCountry.name}
+            </span>
+            <span className="font-medium">{activeCountry.occasionBanner}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <StylistPopupTrigger label="30-Sec AI Stylist Popup" />
+            <Link
+              href="/customisation"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D6C7B2] bg-white text-[#1C1917] text-xs font-medium hover:border-[#134E4A] transition"
+            >
+              <Palette className="w-3.5 h-3.5 text-[#8C6D46]" />
+              Custom Colour &amp; Embroidery
+            </Link>
+            <Link
+              href="/track"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D6C7B2] bg-white text-[#1C1917] text-xs font-medium hover:border-[#134E4A] transition"
+            >
+              <PackageSearch className="w-3.5 h-3.5 text-[#134E4A]" />
+              Track Order
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Trust Strip */}
       <section className="border-b border-[#E5DDD0] bg-[#F5EFE6]">

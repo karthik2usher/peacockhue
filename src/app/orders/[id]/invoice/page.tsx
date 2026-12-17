@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readDb } from "@/lib/db";
 import { formatMoney } from "@/lib/pricing";
@@ -51,6 +52,11 @@ export default async function OrderInvoicePage({
               {order.shippingAddress.postalCode}
             </p>
             <p className="font-medium">{order.shippingAddress.countryName}</p>
+            {order.buyerTaxId && (
+              <p className="text-[#134E4A] font-medium mt-1">
+                Buyer Tax ID: {order.buyerTaxId}
+              </p>
+            )}
             <p className="text-[#57534E] mt-1">{order.customerEmail}</p>
           </div>
           <div>
@@ -81,7 +87,10 @@ export default async function OrderInvoicePage({
               <td className="py-3">50072010</td>
               <td className="py-3 text-right">
                 {formatMoney(
-                  order.amountPaid - order.shippingCost - (order.addOnCost || 0),
+                  order.amountPaid -
+                    order.shippingCost -
+                    (order.addOnCost || 0) -
+                    (order.ddpDutyCost || 0),
                   order.currency
                 )}
               </td>
@@ -89,10 +98,15 @@ export default async function OrderInvoicePage({
             {(order.addOnCost || 0) > 0 && (
               <tr className="border-t border-[#F3ECE1]">
                 <td className="py-3">
-                  Finishing Add-Ons (
+                  Tailoring &amp; Finishing Add-Ons (
                   {[
                     order.tailoringOptions?.fallPico ? "Fall & Pico" : null,
-                    order.tailoringOptions?.tassels ? "Handcrafted Tassels" : null,
+                    order.tailoringOptions?.tassels
+                      ? order.tailoringOptions?.tasselStyle || "Handcrafted Tassels"
+                      : null,
+                    order.tailoringOptions?.prePleated ? "Pre-Pleated Drape" : null,
+                    order.tailoringOptions?.shapewearAddon ? "Shapewear Petticoat" : null,
+                    order.tailoringOptions?.potliAddon ? "Silk Potli" : null,
                   ]
                     .filter(Boolean)
                     .join(", ")}
@@ -101,6 +115,15 @@ export default async function OrderInvoicePage({
                 <td className="py-3">—</td>
                 <td className="py-3 text-right">
                   {formatMoney(order.addOnCost || 0, order.currency)}
+                </td>
+              </tr>
+            )}
+            {(order.ddpDutyCost || 0) > 0 && (
+              <tr className="border-t border-[#F3ECE1]">
+                <td className="py-3">Prepaid Import Duties (DDP)</td>
+                <td className="py-3">—</td>
+                <td className="py-3 text-right">
+                  {formatMoney(order.ddpDutyCost || 0, order.currency)}
                 </td>
               </tr>
             )}
@@ -118,11 +141,27 @@ export default async function OrderInvoicePage({
 
         <div className="flex justify-between items-center text-sm font-semibold">
           <span>
-            Total Paid ({isExport ? "0% Export GST" : "Incl. 5% Silk GST"})
+            Total Paid ({isExport ? "0% Export GST • LUT" : "Incl. 5% Silk GST"})
           </span>
           <span className="text-lg">
             {formatMoney(order.amountPaid, order.currency)}
           </span>
+        </div>
+
+        <div className="pt-4 border-t border-[#E5DDD0] text-[11px] text-[#57534E] space-y-1">
+          <p>
+            <strong>Single-Edition Authenticity:</strong> Pure silk, hand-embroidered
+            one-design-one-colour piece ({order.sareeSku}). Verified at{" "}
+            <Link href={`/track?order=${order.orderNumber}`} className="text-[#134E4A] underline">
+              /track
+            </Link>
+            .
+          </p>
+          {order.tailoringOptions?.priceFreeGiftSlip && (
+            <p className="text-[#134E4A] font-medium">
+              Gift Dispatch Note: Physical parcel packed with a price-free keepsake slip.
+            </p>
+          )}
         </div>
       </div>
     </div>

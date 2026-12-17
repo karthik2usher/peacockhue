@@ -218,6 +218,16 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
               </Link>
             </li>
             <li>
+              <Link href="/track" className="hover:text-white">
+                Track Your Order (Envia)
+              </Link>
+            </li>
+            <li>
+              <Link href="/returns" className="hover:text-white">
+                48-Hr Return &amp; Claim Portal
+              </Link>
+            </li>
+            <li>
               <Link href="/policies#returns" className="hover:text-white">
                 Return &amp; GDPR Policy
               </Link>
