@@ -137,14 +137,14 @@ export function HeroVisualCarousel() {
             <img
               src={slide.image}
               alt={slide.title}
-              className="w-full h-full object-cover transition duration-700"
+              className="w-full h-full object-cover object-top transition duration-700"
             />
           </div>
           <div className="rounded-2xl overflow-hidden border border-[#D4AF37]/40 aspect-[4/5] shadow-2xl -translate-y-3">
             <img
               src={slide.accentImage}
               alt="Silk Craft Detail"
-              className="w-full h-full object-cover transition duration-700"
+              className="w-full h-full object-cover object-top transition duration-700"
             />
           </div>
         </div>

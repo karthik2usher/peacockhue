@@ -46,12 +46,12 @@ export function SareeCard({
         <img
           src={saree.images[0] || "/images/sarees/teal-resham.jpg"}
           alt={saree.title}
-          className="w-full h-full object-cover transition duration-500 group-hover:opacity-0"
+          className="w-full h-full object-cover object-top transition duration-500 group-hover:opacity-0"
         />
         <img
           src={saree.images[1] || saree.images[0] || "/images/sarees/zardozi-macro.jpg"}
           alt={`${saree.title} embroidery detail`}
-          className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
         />
 
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
