@@ -71,28 +71,28 @@ export function HeroVisualCarousel() {
 
   return (
     <section className={`relative text-[#FAF7F2] overflow-hidden transition-colors duration-700 ${slide.bgClass}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-7 space-y-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#D4AF37]/60 bg-black/20 text-[#F3E5AB] text-[11px] uppercase tracking-[0.22em]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D4AF37]/60 bg-black/20 text-[#F3E5AB] text-[10px] sm:text-[11px] uppercase tracking-[0.2em]">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
             {slide.badge}
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-white">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.15] text-white">
             {slide.title}
           </h1>
           <p className="text-sm sm:text-base text-[#E7E0D6] max-w-2xl leading-relaxed">
             {slide.subtitle}
           </p>
-          <div className="pt-2 flex flex-wrap gap-4">
+          <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
             <Link
               href={slide.ctaHref}
-              className="px-7 py-3.5 rounded-lg bg-[#D4AF37] text-[#1C1917] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E5C158] transition"
+              className="w-full sm:w-auto text-center px-7 py-3.5 rounded-xl bg-[#D4AF37] text-[#1C1917] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E5C158] transition"
             >
               {slide.ctaLabel}
             </Link>
             <Link
               href={slide.secondaryHref}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg border border-[#F5EFE6]/50 text-[#FAF7F2] text-xs uppercase tracking-[0.18em] hover:bg-white/10 transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-[#F5EFE6]/50 text-[#FAF7F2] text-xs uppercase tracking-[0.18em] hover:bg-white/10 transition"
             >
               <Crown className="w-4 h-4 text-[#D4AF37]" />
               {slide.secondaryLabel}

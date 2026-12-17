@@ -25,9 +25,9 @@ export function FloatingWhatsApp() {
   )}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-20 sm:bottom-5 right-3 sm:right-5 z-50 flex flex-col items-end gap-2">
       {open && (
-        <div className="mb-1 w-80 bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl shadow-2xl overflow-hidden text-xs">
+        <div className="mb-1 w-[calc(100vw-1.5rem)] max-w-80 bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl shadow-2xl overflow-hidden text-xs">
           <div className="bg-[#134E4A] text-white px-4 py-3 flex items-center justify-between">
             <div>
               <p className="font-serif text-sm">PeacockHue Concierge</p>

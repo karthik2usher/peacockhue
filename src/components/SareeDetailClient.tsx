@@ -476,12 +476,12 @@ export function SareeDetailClient({
             </div>
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 overflow-x-auto pb-1 no-scrollbar">
             {images.map((img, i) => (
               <button
                 key={i}
                 onClick={() => setActiveIdx(i)}
-                className={`relative w-20 h-24 rounded-lg overflow-hidden border-2 ${
+                className={`relative shrink-0 w-20 h-24 rounded-lg overflow-hidden border-2 ${
                   activeIdx === i
                     ? "border-[#134E4A]"
                     : "border-transparent opacity-70"
@@ -953,27 +953,30 @@ export function SareeDetailClient({
                   Claim This 1-of-1 Saree •{" "}
                   {formatMoney(liveDisplayTotal, effectiveDisplay.currency)}
                 </button>
-                <button
-                  type="button"
-                  onClick={handleSaveToBag}
-                  className="py-4 px-4 rounded-xl border border-[#D6C7B2] bg-white text-[#1C1917] text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-[#F3ECE1]"
-                  title="Save to Bag"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  {savedToBag ? "Saved" : "Save"}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleFav}
-                  className={`py-4 px-4 rounded-xl border text-xs flex items-center justify-center transition ${
-                    isFav
-                      ? "border-[#134E4A] bg-[#134E4A]/10 text-[#134E4A]"
-                      : "border-[#D6C7B2] bg-white text-[#1C1917]"
-                  }`}
-                  title="Add to Favourites"
-                >
-                  <Heart className={`w-4 h-4 ${isFav ? "fill-current" : ""}`} />
-                </button>
+                <div className="grid grid-cols-2 sm:flex gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleSaveToBag}
+                    className="py-3.5 sm:py-4 px-4 rounded-xl border border-[#D6C7B2] bg-white text-[#1C1917] text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-[#F3ECE1]"
+                    title="Save to Bag"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    {savedToBag ? "Saved" : "Save"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleFav}
+                    className={`py-3.5 sm:py-4 px-4 rounded-xl border text-xs flex items-center justify-center gap-1.5 transition ${
+                      isFav
+                        ? "border-[#134E4A] bg-[#134E4A]/10 text-[#134E4A]"
+                        : "border-[#D6C7B2] bg-white text-[#1C1917]"
+                    }`}
+                    title="Add to Favourites"
+                  >
+                    <Heart className={`w-4 h-4 ${isFav ? "fill-current" : ""}`} />
+                    <span className="sm:hidden">{isFav ? "Saved" : "Wishlist"}</span>
+                  </button>
+                </div>
                 {isExclusives && (
                   <Link
                     href={`/contact?sku=${saree.sku}&topic=Custom+Exclusives+Consultation`}
@@ -1030,29 +1033,78 @@ export function SareeDetailClient({
             </div>
           </div>
 
-          <div className="relative max-h-[82vh] max-w-3xl overflow-auto rounded-xl">
+          <div className="relative max-h-[75vh] sm:max-h-[82vh] max-w-3xl w-full flex justify-center overflow-auto rounded-xl">
             <img
               src={images[activeIdx]}
               alt={saree.title}
-              className={`max-h-[80vh] object-contain transition duration-300 ${
+              className={`max-h-[74vh] sm:max-h-[80vh] object-contain transition duration-300 ${
                 lightboxZoomed ? "scale-150 cursor-zoom-out" : "scale-100"
               }`}
               onClick={() => setLightboxZoomed(!lightboxZoomed)}
             />
+
+            {/* Dimensions Overlay inside Lightbox on 2nd Image */}
+            {activeIdx === 1 ? (
+              <div className="absolute inset-x-3 sm:inset-x-6 bottom-3 sm:bottom-5 bg-[#1C1917]/90 backdrop-blur-md text-[#F5EFE6] border border-[#D4AF37]/75 rounded-xl px-4 sm:px-5 py-3 shadow-2xl">
+                <p className="uppercase tracking-[0.2em] text-[#D4AF37] text-[10px] font-semibold">
+                  Exact Saree &amp; Blouse Dimensions
+                </p>
+                <div className="mt-1.5 grid grid-cols-3 gap-2 text-xs border-t border-[#D4AF37]/25 pt-1.5">
+                  <div>
+                    <span className="text-[#A8A29E] text-[10px] block">Saree Length</span>
+                    <span className="font-semibold text-white">{saree.dimensions}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#A8A29E] text-[10px] block">Blouse Piece</span>
+                    <span className="font-semibold text-white">{saree.blouseLength}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#A8A29E] text-[10px] block">Net Weight</span>
+                    <span className="font-semibold text-white">{saree.weightGrams}g</span>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="absolute inset-x-3 sm:inset-x-6 bottom-3 sm:bottom-5 bg-[#1C1917]/80 backdrop-blur-sm text-[#FAF7F2] border border-[#D4AF37]/40 rounded-xl px-4 py-2.5">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
+                  {saree.silkType} • {saree.color}
+                </p>
+                <p className="text-xs text-white/95 truncate mt-0.5">
+                  {saree.embroideryCraft} • {saree.border}
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="mt-4 flex items-center gap-4 text-white">
+          <div className="mt-3 sm:mt-4 flex items-center gap-3 text-white">
             <button
               onClick={() =>
                 setActiveIdx((activeIdx - 1 + images.length) % images.length)
               }
               className="p-2 rounded-full bg-white/15 hover:bg-white/25"
+              aria-label="Previous lightbox image"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
+            <div className="flex items-center gap-1.5">
+              {images.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveIdx(i)}
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-medium transition ${
+                    activeIdx === i
+                      ? "bg-[#D4AF37] text-[#1C1917]"
+                      : "bg-white/15 text-white hover:bg-white/25"
+                  }`}
+                >
+                  {i === 1 ? "2 • Dimensions" : i + 1}
+                </button>
+              ))}
+            </div>
             <button
               onClick={() => setActiveIdx((activeIdx + 1) % images.length)}
               className="p-2 rounded-full bg-white/15 hover:bg-white/25"
+              aria-label="Next lightbox image"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -1062,8 +1114,8 @@ export function SareeDetailClient({
 
       {/* Checkout Modal (MoM Section 7: Only Standard & Express options) */}
       {checkoutOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+          <div className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl max-w-lg w-full p-5 sm:p-8 shadow-2xl max-h-[94vh] overflow-y-auto my-2 sm:my-0">
             <div className="flex items-center justify-between border-b border-[#E5DDD0] pb-4">
               <div>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#8C6D46]">

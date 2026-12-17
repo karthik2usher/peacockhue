@@ -387,7 +387,7 @@ export function CollectionsClient({
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7">
           {filtered.map((saree) => {
             const hasSale =
               Boolean(saree.saleInrPrice) &&
