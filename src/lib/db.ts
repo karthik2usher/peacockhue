@@ -108,7 +108,7 @@ const SEED_DB: DatabaseSchema = {
       blouseLength: "80 cm",
       weightGrams: 490,
       allowFallPico: true,
-      allowTassels: false,
+      allowTassels: true,
       careInstructions: "Dry clean only. Steam iron on reverse.",
       description:
         "Warm terracotta handloom silk featuring subtle lotus buds worked in fine aari needlework along the pallu. Breathable, fluid, and ideal for first-time saree buyers.",

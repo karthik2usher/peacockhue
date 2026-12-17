@@ -104,9 +104,12 @@ export function SareeDetailClient({
       )
     : 0;
 
+  const allowFallPico = saree.allowFallPico !== false;
+  const allowTassels = saree.allowTassels !== false;
+
   const liveAddOnTotal =
-    (saree.allowFallPico && fallPico ? fallPicoPrice.amount : 0) +
-    (saree.allowTassels && tassels ? tasselsPrice.amount : 0);
+    (allowFallPico && fallPico ? fallPicoPrice.amount : 0) +
+    (allowTassels && tassels ? tasselsPrice.amount : 0);
   const liveDisplayTotal = effectiveDisplay.amount + liveAddOnTotal;
 
   // Checkout Modal State
@@ -425,9 +428,9 @@ export function SareeDetailClient({
                 Optional Finishing &amp; Customisation
               </h3>
 
-              {(saree.allowFallPico || saree.allowTassels) && (
+              {(allowFallPico || allowTassels) && (
                 <div className="space-y-2.5">
-                  {saree.allowFallPico && (
+                  {allowFallPico && (
                     <label className="flex items-center justify-between gap-2.5 text-sm text-[#1C1917] cursor-pointer">
                       <span className="flex items-center gap-2.5">
                         <input
@@ -444,7 +447,7 @@ export function SareeDetailClient({
                     </label>
                   )}
 
-                  {saree.allowTassels && (
+                  {allowTassels && (
                     <label className="flex items-center justify-between gap-2.5 text-sm text-[#1C1917] cursor-pointer">
                       <span className="flex items-center gap-2.5">
                         <input
