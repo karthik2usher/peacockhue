@@ -50,9 +50,13 @@ export async function POST(req: Request) {
     lockedBySession: null,
   };
 
+  const effectiveInrPrice =
+    saree.saleInrPrice && saree.saleInrPrice < saree.baseInrPrice
+      ? saree.saleInrPrice
+      : saree.baseInrPrice;
   const countryCode = normalizeCountryCode(shippingAddress?.countryCode);
   const countryInfo = getCountryInfo(countryCode);
-  const price = calculateDisplayPrice(saree.baseInrPrice, countryCode, db.settings);
+  const price = calculateDisplayPrice(effectiveInrPrice, countryCode, db.settings);
 
   const safeTailoring: TailoringOptions = {
     fallPico: Boolean(tailoringOptions?.fallPico),

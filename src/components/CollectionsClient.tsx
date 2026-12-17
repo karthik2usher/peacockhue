@@ -13,7 +13,7 @@ export function CollectionsClient({
   currency,
   settings,
   initialOccasion,
-  initialTier,
+  initialBrand,
   initialStatus,
 }: {
   sarees: Saree[];
@@ -22,14 +22,16 @@ export function CollectionsClient({
   currency: "INR" | "USD";
   settings: MultiplierSettings;
   initialOccasion: string;
-  initialTier: string;
+  initialBrand: string;
   initialStatus: string;
 }) {
   const [search, setSearch] = useState("");
+  const [brand, setBrand] = useState(initialBrand || "All");
   const [occasion, setOccasion] = useState(initialOccasion || "All");
-  const [tier, setTier] = useState(initialTier || "All");
   const [material, setMaterial] = useState("All");
   const [color, setColor] = useState("All");
+  const [border, setBorder] = useState("All");
+  const [blouseType, setBlouseType] = useState("All");
   const [priceBand, setPriceBand] = useState("All");
   const [availability, setAvailability] = useState(initialStatus || "All");
   const [sortBy, setSortBy] = useState("newest");
@@ -42,29 +44,41 @@ export function CollectionsClient({
     () => Array.from(new Set(sarees.map((s) => s.color))),
     [sarees]
   );
+  const uniqueBorders = useMemo(
+    () => Array.from(new Set(sarees.map((s) => s.border))),
+    [sarees]
+  );
+  const uniqueBlouses = useMemo(
+    () => Array.from(new Set(sarees.map((s) => s.blouseType))),
+    [sarees]
+  );
 
   const filtered = useMemo(() => {
     const list = sarees.filter((s) => {
       if (!settings.showSoldArchive && s.status === "sold") return false;
+      if (brand !== "All" && s.brand !== brand) return false;
       if (occasion !== "All" && s.occasion !== occasion) return false;
-      if (tier !== "All" && s.tier !== tier) return false;
       if (material !== "All" && s.silkType !== material) return false;
       if (color !== "All" && s.color !== color) return false;
+      if (border !== "All" && s.border !== border) return false;
+      if (blouseType !== "All" && s.blouseType !== blouseType) return false;
       if (availability === "available" && s.status !== "available") return false;
       if (availability === "sold" && s.status !== "sold") return false;
 
-      if (priceBand === "under20" && s.baseInrPrice >= 20000) return false;
-      if (
-        priceBand === "20to35" &&
-        (s.baseInrPrice < 20000 || s.baseInrPrice > 35000)
-      )
+      const effective =
+        s.saleInrPrice && s.saleInrPrice < s.baseInrPrice
+          ? s.saleInrPrice
+          : s.baseInrPrice;
+      if (priceBand === "10to20" && (effective < 10000 || effective > 20000))
         return false;
-      if (priceBand === "40plus" && s.baseInrPrice < 40000) return false;
+      if (priceBand === "20to35" && (effective <= 20000 || effective > 35000))
+        return false;
+      if (priceBand === "40plus" && effective < 40000) return false;
 
       if (search.trim()) {
         const q = search.toLowerCase();
         const hay =
-          `${s.title} ${s.sku} ${s.silkType} ${s.embroideryCraft} ${s.color}`.toLowerCase();
+          `${s.title} ${s.sku} ${s.silkType} ${s.embroideryCraft} ${s.color} ${s.pattern} ${s.border}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
 
@@ -72,10 +86,18 @@ export function CollectionsClient({
     });
 
     if (sortBy === "price-asc") {
-      return [...list].sort((a, b) => a.baseInrPrice - b.baseInrPrice);
+      return [...list].sort(
+        (a, b) =>
+          (a.saleInrPrice || a.baseInrPrice) -
+          (b.saleInrPrice || b.baseInrPrice)
+      );
     }
     if (sortBy === "price-desc") {
-      return [...list].sort((a, b) => b.baseInrPrice - a.baseInrPrice);
+      return [...list].sort(
+        (a, b) =>
+          (b.saleInrPrice || b.baseInrPrice) -
+          (a.saleInrPrice || a.baseInrPrice)
+      );
     }
     return [...list].sort(
       (a, b) =>
@@ -84,10 +106,12 @@ export function CollectionsClient({
   }, [
     sarees,
     settings.showSoldArchive,
+    brand,
     occasion,
-    tier,
     material,
     color,
+    border,
+    blouseType,
     priceBand,
     availability,
     search,
@@ -96,40 +120,81 @@ export function CollectionsClient({
 
   function resetAll() {
     setSearch("");
+    setBrand("All");
     setOccasion("All");
-    setTier("All");
     setMaterial("All");
     setColor("All");
+    setBorder("All");
+    setBlouseType("All");
     setPriceBand("All");
     setAvailability("All");
     setSortBy("newest");
   }
 
+  const isExclusivesView = brand === "Exclusives";
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="border-b border-[#E5DDD0] pb-8">
-        <span className="text-xs uppercase tracking-[0.2em] text-[#8C6D46]">
-          PeacockHue Atelier Catalog
-        </span>
-        <h1 className="mt-2 font-serif text-4xl text-[#1C1917]">
-          1-of-1 Hand-Embroidered Pure Silk Sarees
-        </h1>
-        <p className="mt-2 text-sm text-[#57534E] max-w-2xl">
-          Showing prices in <strong>{currency}</strong> for{" "}
-          <strong>{countryName}</strong>. Filter by occasion, silk material,
-          colour, price, and availability.
-        </p>
+      <div
+        className={`rounded-2xl p-6 sm:p-8 border ${
+          isExclusivesView
+            ? "bg-gradient-to-br from-[#2B0F1A] via-[#1C1917] to-[#0F3D3E] text-[#FAF7F2] border-[#D4AF37]/60"
+            : "bg-white border-[#E5DDD0]"
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span
+              className={`text-xs uppercase tracking-[0.2em] ${
+                isExclusivesView ? "text-[#D4AF37]" : "text-[#8C6D46]"
+              }`}
+            >
+              {isExclusivesView
+                ? "Peacock Hue Exclusives • Royal Custom Embroidery"
+                : brand === "Collectives"
+                ? "Peacock Hue Collectives • Minimal & Modern"
+                : "Peacock Hue • Cross-Category 1-of-1 Discovery"}
+            </span>
+            <h1
+              className={`mt-2 font-serif text-3xl sm:text-4xl ${
+                isExclusivesView ? "text-white" : "text-[#1C1917]"
+              }`}
+            >
+              {isExclusivesView
+                ? "Custom-Embroidered Signature Exclusives"
+                : "1-of-1 Hand-Embroidered Pure Silk Sarees"}
+            </h1>
+            <p
+              className={`mt-2 text-sm max-w-2xl ${
+                isExclusivesView ? "text-[#E7E0D6]" : "text-[#57534E]"
+              }`}
+            >
+              Showing prices in <strong>{currency}</strong> for{" "}
+              <strong>{countryName}</strong>. Cross-category filters search
+              across all non-repeating designs.
+            </p>
+          </div>
 
-        {/* Multi-Attribute Filter Panel */}
-        <div className="mt-6 bg-white border border-[#E5DDD0] rounded-2xl p-4 sm:p-5 space-y-4 text-xs">
+          {isExclusivesView && (
+            <Link
+              href="/contact?topic=Custom+Exclusives+Consultation"
+              className="px-6 py-3 rounded-xl bg-[#D4AF37] text-[#1C1917] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#E5C158] transition"
+            >
+              Customise Yours / Book a Call
+            </Link>
+          )}
+        </div>
+
+        {/* Cross-Category Multi-Attribute Filter Panel (MoM Section 5) */}
+        <div className="mt-6 bg-[#FAF7F2] text-[#1C1917] border border-[#E5DDD0] rounded-xl p-4 space-y-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[220px]">
               <Search className="w-4 h-4 text-[#8C6D46] absolute left-3 top-2.5" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by saree name, SKU, embroidery, or weave..."
-                className="w-full pl-9 pr-3 py-2 bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg focus:outline-none focus:border-[#134E4A]"
+                placeholder="Search by saree name, SKU, pattern, border, or silk..."
+                className="w-full pl-9 pr-3 py-2 bg-white border border-[#D6C7B2] rounded-lg focus:outline-none focus:border-[#134E4A]"
               />
             </div>
 
@@ -140,7 +205,7 @@ export function CollectionsClient({
               </span>
               <button
                 onClick={resetAll}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#D6C7B2] hover:bg-[#F3ECE1]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-[#D6C7B2] hover:bg-[#F3ECE1]"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset
@@ -148,44 +213,42 @@ export function CollectionsClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            <select
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2 font-medium"
+            >
+              <option value="All">All Brands (Cross-Category)</option>
+              <option value="Collectives">Peacock Hue Collectives</option>
+              <option value="Exclusives">Peacock Hue Exclusives</option>
+            </select>
+
             <select
               value={occasion}
               onChange={(e) => setOccasion(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
             >
               <option value="All">All Occasions</option>
               <option value="Casual Wear">Casual Wear</option>
-              <option value="Party Wear">Party Wear</option>
+              <option value="Festive">Festive</option>
             </select>
 
             <select
-              value={tier}
-              onChange={(e) => setTier(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+              value={priceBand}
+              onChange={(e) => setPriceBand(e.target.value)}
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
             >
-              <option value="All">All Ranges</option>
-              <option value="Standard">Standard (15k–25k)</option>
-              <option value="Premium">Premium (40k+)</option>
-            </select>
-
-            <select
-              value={material}
-              onChange={(e) => setMaterial(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2"
-            >
-              <option value="All">All Silk Materials</option>
-              {uniqueMaterials.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
+              <option value="All">All Prices</option>
+              <option value="10to20">₹10,000 – ₹20,000</option>
+              <option value="20to35">₹20,001 – ₹35,000</option>
+              <option value="40plus">₹40,000+ (Exclusives)</option>
             </select>
 
             <select
               value={color}
               onChange={(e) => setColor(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
             >
               <option value="All">All Colours</option>
               {uniqueColors.map((c) => (
@@ -196,22 +259,50 @@ export function CollectionsClient({
             </select>
 
             <select
-              value={priceBand}
-              onChange={(e) => setPriceBand(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
             >
-              <option value="All">All Prices</option>
-              <option value="under20">Under ₹20,000</option>
-              <option value="20to35">₹20,000 – ₹35,000</option>
-              <option value="40plus">₹40,000+ (Premium)</option>
+              <option value="All">All Materials</option>
+              {uniqueMaterials.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={border}
+              onChange={(e) => setBorder(e.target.value)}
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+            >
+              <option value="All">All Borders</option>
+              {uniqueBorders.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={blouseType}
+              onChange={(e) => setBlouseType(e.target.value)}
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+            >
+              <option value="All">All Blouse Types</option>
+              {uniqueBlouses.map((bl) => (
+                <option key={bl} value={bl}>
+                  {bl}
+                </option>
+              ))}
             </select>
 
             <select
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2"
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2"
             >
-              <option value="All">All Status</option>
+              <option value="All">All Availability</option>
               <option value="available">In Stock Only</option>
               <option value="sold">Sold Archive</option>
             </select>
@@ -219,7 +310,7 @@ export function CollectionsClient({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-lg px-2.5 py-2 font-medium"
+              className="bg-white border border-[#D6C7B2] rounded-lg px-2.5 py-2 font-medium lg:col-span-2"
             >
               <option value="newest">Sort: Newest</option>
               <option value="price-asc">Price: Low to High</option>
@@ -239,11 +330,28 @@ export function CollectionsClient({
       ) : (
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {filtered.map((saree) => {
-            const price = calculateDisplayPrice(
+            const hasSale =
+              Boolean(saree.saleInrPrice) &&
+              Number(saree.saleInrPrice) < saree.baseInrPrice;
+            const basePrice = calculateDisplayPrice(
               saree.baseInrPrice,
               countryCode,
               settings
             );
+            const salePrice = hasSale
+              ? calculateDisplayPrice(
+                  Number(saree.saleInrPrice),
+                  countryCode,
+                  settings
+                )
+              : null;
+            const discountPct = hasSale
+              ? Math.round(
+                  ((saree.baseInrPrice - Number(saree.saleInrPrice)) /
+                    saree.baseInrPrice) *
+                    100
+                )
+              : 0;
             const isSold = saree.status === "sold";
             const isReserved = saree.status === "reserved";
 
@@ -251,7 +359,11 @@ export function CollectionsClient({
               <Link
                 key={saree.id}
                 href={`/sarees/${saree.slug}`}
-                className="group block bg-white border border-[#EAE2D6] rounded-xl overflow-hidden hover:shadow-lg transition duration-300"
+                className={`group block bg-white border rounded-xl overflow-hidden hover:shadow-lg transition duration-300 ${
+                  saree.brand === "Exclusives"
+                    ? "border-[#D4AF37]/60"
+                    : "border-[#EAE2D6]"
+                }`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#F3ECE1]">
                   <img
@@ -262,12 +374,12 @@ export function CollectionsClient({
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     <span
                       className={`px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-medium ${
-                        saree.tier === "Premium"
-                          ? "bg-[#1C1917] text-[#F3E5AB]"
-                          : "bg-white/90 text-[#1C1917]"
+                        saree.brand === "Exclusives"
+                          ? "bg-[#2B0F1A] text-[#F3E5AB] border border-[#D4AF37]/50"
+                          : "bg-white/95 text-[#1C1917]"
                       }`}
                     >
-                      {saree.tier}
+                      {saree.brand}
                     </span>
                     <span className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider bg-[#134E4A]/90 text-white">
                       1-of-1
@@ -298,12 +410,30 @@ export function CollectionsClient({
                     {saree.silkType} • {saree.color}
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#78716C] line-clamp-1">
-                    {saree.embroideryCraft}
+                    {saree.border} • {saree.blouseType}
                   </p>
-                  <div className="mt-3 pt-2.5 border-t border-[#F3ECE1] flex items-center justify-between">
-                    <span className="text-base font-semibold text-[#1C1917]">
-                      {price.formatted}
-                    </span>
+                  <div className="mt-3 pt-2.5 border-t border-[#F3ECE1] flex items-start justify-between">
+                    <div>
+                      {salePrice ? (
+                        <>
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-base font-semibold text-[#1C1917]">
+                              {salePrice.formatted}
+                            </span>
+                            <span className="text-xs line-through text-[#A8A29E]">
+                              {basePrice.formatted}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-semibold text-[#134E4A] block">
+                            Save {discountPct}% • Limited Offer
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-base font-semibold text-[#1C1917]">
+                          {basePrice.formatted}
+                        </span>
+                      )}
+                    </div>
                     <span className="text-[11px] text-[#134E4A] font-medium group-hover:underline">
                       {isSold ? "View Archive →" : "Explore Piece →"}
                     </span>

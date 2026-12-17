@@ -10,6 +10,7 @@ import {
   Truck,
   CheckCircle2,
   Lock,
+  PhoneCall,
 } from "lucide-react";
 import type { Saree } from "@/lib/types";
 import {
@@ -20,18 +21,25 @@ import {
 
 export function SareeDetailClient({
   saree,
-  initialDisplayPrice,
+  baseDisplayPrice,
+  saleDisplayPrice,
   fallPicoPrice,
   tasselsPrice,
   initialCountryCode,
 }: {
   saree: Saree;
-  initialDisplayPrice: {
+  baseDisplayPrice: {
     currency: "INR" | "USD";
     amount: number;
     formatted: string;
     multiplierApplied: number;
   };
+  saleDisplayPrice: {
+    currency: "INR" | "USD";
+    amount: number;
+    formatted: string;
+    multiplierApplied: number;
+  } | null;
   fallPicoPrice: {
     currency: "INR" | "USD";
     amount: number;
@@ -45,12 +53,14 @@ export function SareeDetailClient({
   initialCountryCode: string;
 }) {
   const router = useRouter();
-  const [activeImage, setActiveImage] = useState(
-    saree.images[0] || "/images/sarees/teal-resham.jpg"
-  );
+  const images =
+    saree.images.length > 0
+      ? saree.images
+      : ["/images/sarees/teal-resham.jpg", "/images/sarees/detail-weave.svg"];
+  const [activeIdx, setActiveIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
 
-  // Tailoring options
+  // Per-product add-ons (respects allowFallPico / allowTassels)
   const [fallPico, setFallPico] = useState(false);
   const [tassels, setTassels] = useState(false);
   const [blouseStitching, setBlouseStitching] = useState<
@@ -59,9 +69,19 @@ export function SareeDetailClient({
   const [customNotes, setCustomNotes] = useState("");
   const [giftMessage, setGiftMessage] = useState("");
 
+  const effectiveDisplay = saleDisplayPrice || baseDisplayPrice;
+  const discountPct = saleDisplayPrice
+    ? Math.round(
+        ((saree.baseInrPrice - Number(saree.saleInrPrice)) /
+          saree.baseInrPrice) *
+          100
+      )
+    : 0;
+
   const liveAddOnTotal =
-    (fallPico ? fallPicoPrice.amount : 0) + (tassels ? tasselsPrice.amount : 0);
-  const liveDisplayTotal = initialDisplayPrice.amount + liveAddOnTotal;
+    (saree.allowFallPico && fallPico ? fallPicoPrice.amount : 0) +
+    (saree.allowTassels && tassels ? tasselsPrice.amount : 0);
+  const liveDisplayTotal = effectiveDisplay.amount + liveAddOnTotal;
 
   // Checkout Modal State
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -77,6 +97,9 @@ export function SareeDetailClient({
   const [stateName, setStateName] = useState("");
   const [postalCode, setPostalCode] = useState("");
   const [countryCode, setCountryCode] = useState(initialCountryCode);
+  const [shippingMethod, setShippingMethod] = useState<"standard" | "express">(
+    "standard"
+  );
 
   const [orderSummary, setOrderSummary] = useState<{
     orderNumber: string;
@@ -85,7 +108,7 @@ export function SareeDetailClient({
     addOnCost: number;
     shippingCost: number;
     totalAmount: number;
-    carrier: string;
+    shippingLabel: string;
     estimatedDays: string;
     razorpayOrderId: string;
     razorpayMode: "live" | "demo";
@@ -95,6 +118,7 @@ export function SareeDetailClient({
   const countryInfo = getCountryInfo(countryCode);
   const isSold = saree.status === "sold";
   const isReserved = saree.status === "reserved";
+  const isExclusives = saree.brand === "Exclusives";
 
   async function handleLockAndQuote(e: React.FormEvent) {
     e.preventDefault();
@@ -112,6 +136,7 @@ export function SareeDetailClient({
         body: JSON.stringify({
           sareeId: saree.id,
           sessionId,
+          shippingMethod,
           shippingAddress: {
             line1,
             city,
@@ -120,8 +145,8 @@ export function SareeDetailClient({
             countryCode,
           },
           tailoringOptions: {
-            fallPico,
-            tassels,
+            fallPico: saree.allowFallPico && fallPico,
+            tassels: saree.allowTassels && tassels,
           },
         }),
       });
@@ -139,8 +164,8 @@ export function SareeDetailClient({
         addOnCost: data.pricing.addOnCost || 0,
         shippingCost: data.pricing.shippingCost,
         totalAmount: data.pricing.totalAmount,
-        carrier: data.shippingQuote.carrier,
-        estimatedDays: data.shippingQuote.estimatedDays,
+        shippingLabel: data.selectedShipping.label,
+        estimatedDays: data.selectedShipping.estimatedDays,
         razorpayOrderId: data.razorpay.orderId,
         razorpayMode: data.razorpay.mode,
       });
@@ -178,8 +203,8 @@ export function SareeDetailClient({
             countryCode,
           },
           tailoringOptions: {
-            fallPico,
-            tassels,
+            fallPico: saree.allowFallPico && fallPico,
+            tassels: saree.allowTassels && tassels,
             blouseStitching,
             customNotes,
             giftMessage,
@@ -207,19 +232,35 @@ export function SareeDetailClient({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        {/* Left Gallery with Macro Zoom */}
+        {/* Left Gallery with Macro Zoom & 2nd-Image Dimensions Overlay */}
         <div className="lg:col-span-6 space-y-4">
           <div
             onClick={() => setZoomed(!zoomed)}
-            className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#F3ECE1] border border-[#E5DDD0] cursor-zoom-in"
+            className={`relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#F3ECE1] border cursor-zoom-in ${
+              isExclusives ? "border-[#D4AF37]" : "border-[#E5DDD0]"
+            }`}
           >
             <img
-              src={activeImage}
+              src={images[activeIdx]}
               alt={saree.title}
               className={`w-full h-full object-cover transition duration-500 ${
                 zoomed ? "scale-150 cursor-zoom-out" : "scale-100"
               }`}
             />
+
+            {/* Overlay Text on Second Product Image (MoM Section 4) */}
+            {activeIdx === 1 && (
+              <div className="absolute top-4 left-4 right-4 bg-[#1C1917]/85 backdrop-blur-sm text-[#F5EFE6] border border-[#D4AF37]/50 rounded-xl px-4 py-3 text-xs">
+                <p className="uppercase tracking-[0.18em] text-[#D4AF37] text-[10px] font-semibold">
+                  Saree &amp; Blouse Dimensions
+                </p>
+                <p className="mt-1 font-medium">
+                  Saree: {saree.dimensions} • Blouse Piece: {saree.blouseLength} •
+                  Weight: {saree.weightGrams}g
+                </p>
+              </div>
+            )}
+
             <div className="absolute bottom-4 right-4 bg-[#1C1917]/80 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5">
               <ZoomIn className="w-3.5 h-3.5" />
               {zoomed ? "Click to Reset" : "Click for Macro Zoom"}
@@ -227,20 +268,25 @@ export function SareeDetailClient({
           </div>
 
           <div className="flex gap-3">
-            {saree.images.map((img, i) => (
+            {images.map((img, i) => (
               <button
                 key={i}
                 onClick={() => {
-                  setActiveImage(img);
+                  setActiveIdx(i);
                   setZoomed(false);
                 }}
-                className={`w-20 h-24 rounded-lg overflow-hidden border-2 ${
-                  activeImage === img
+                className={`relative w-20 h-24 rounded-lg overflow-hidden border-2 ${
+                  activeIdx === i
                     ? "border-[#134E4A]"
                     : "border-transparent opacity-70"
                 }`}
               >
                 <img src={img} alt="" className="w-full h-full object-cover" />
+                {i === 1 && (
+                  <span className="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-white text-center py-0.5">
+                    Dimensions
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -248,10 +294,18 @@ export function SareeDetailClient({
 
         {/* Right Details */}
         <div className="lg:col-span-6">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#8C6D46]">
-            <span>{saree.occasion}</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#8C6D46]">
+            <span
+              className={
+                isExclusives
+                  ? "px-2.5 py-0.5 rounded-full bg-[#2B0F1A] text-[#F3E5AB]"
+                  : "font-semibold text-[#134E4A]"
+              }
+            >
+              Peacock Hue {saree.brand}
+            </span>
             <span>•</span>
-            <span>{saree.tier} Range</span>
+            <span>{saree.occasion}</span>
             <span>•</span>
             <span>SKU: {saree.sku}</span>
           </div>
@@ -260,13 +314,26 @@ export function SareeDetailClient({
             {saree.title}
           </h1>
 
-          <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-3xl font-semibold text-[#1C1917]">
-              {initialDisplayPrice.formatted}
-            </span>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-[#134E4A]/10 text-[#134E4A] font-medium">
-              1-of-1 Unique Piece • Never Repeated
-            </span>
+          {/* Price + Sale/Discount directly below */}
+          <div className="mt-4">
+            <div className="flex items-baseline gap-3">
+              <span className="text-3xl font-semibold text-[#1C1917]">
+                {effectiveDisplay.formatted}
+              </span>
+              {saleDisplayPrice && (
+                <span className="text-lg line-through text-[#A8A29E]">
+                  {baseDisplayPrice.formatted}
+                </span>
+              )}
+              <span className="text-xs px-2.5 py-1 rounded-full bg-[#134E4A]/10 text-[#134E4A] font-medium">
+                1-of-1 Unique Piece
+              </span>
+            </div>
+            {saleDisplayPrice && (
+              <p className="mt-1 text-xs font-semibold text-[#134E4A]">
+                Special Atelier Offer: Save {discountPct}% on this 1-of-1 piece
+              </p>
+            )}
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-[#44403C]">
@@ -277,10 +344,18 @@ export function SareeDetailClient({
           <div className="mt-6 border-t border-b border-[#E5DDD0] py-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
               <span className="text-[#8C6D46] uppercase tracking-wider block">
-                Silk Purity &amp; Colour
+                Material &amp; Colour
               </span>
               <span className="font-medium text-[#1C1917]">
                 {saree.silkType} ({saree.color})
+              </span>
+            </div>
+            <div>
+              <span className="text-[#8C6D46] uppercase tracking-wider block">
+                Pattern &amp; Border
+              </span>
+              <span className="font-medium text-[#1C1917]">
+                {saree.pattern} • {saree.border}
               </span>
             </div>
             <div>
@@ -293,10 +368,10 @@ export function SareeDetailClient({
             </div>
             <div>
               <span className="text-[#8C6D46] uppercase tracking-wider block">
-                Blouse Details
+                Blouse ({saree.blouseLength})
               </span>
               <span className="font-medium text-[#1C1917]">
-                {saree.blouseDetails}
+                {saree.blouseType} • {saree.blouseDetails}
               </span>
             </div>
             <div>
@@ -304,10 +379,10 @@ export function SareeDetailClient({
                 Dimensions &amp; Weight
               </span>
               <span className="font-medium text-[#1C1917]">
-                {saree.dimensions} • ~{saree.weightGrams}g (Lightweight Drape)
+                {saree.dimensions} • {saree.weightGrams}g
               </span>
             </div>
-            <div className="sm:col-span-2">
+            <div>
               <span className="text-[#8C6D46] uppercase tracking-wider block">
                 Care Instructions
               </span>
@@ -317,43 +392,50 @@ export function SareeDetailClient({
             </div>
           </div>
 
-          {/* Tailoring / Customisation Options */}
+          {/* Per-Product Configurable Add-Ons (MoM Section 6) */}
           {!isSold && (
             <div className="mt-6 bg-[#F5EFE6] border border-[#E5DDD0] rounded-xl p-5 space-y-4">
               <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-[#1C1917]">
-                Optional Finishing &amp; Tailoring Add-Ons
+                Optional Finishing &amp; Customisation
               </h3>
-              <div className="space-y-2.5">
-                <label className="flex items-center justify-between gap-2.5 text-sm text-[#1C1917] cursor-pointer">
-                  <span className="flex items-center gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={fallPico}
-                      onChange={(e) => setFallPico(e.target.checked)}
-                      className="accent-[#134E4A] w-4 h-4"
-                    />
-                    Hand-Finished Fall &amp; Pico
-                  </span>
-                  <span className="text-xs font-semibold text-[#134E4A]">
-                    +{fallPicoPrice.formatted}
-                  </span>
-                </label>
 
-                <label className="flex items-center justify-between gap-2.5 text-sm text-[#1C1917] cursor-pointer">
-                  <span className="flex items-center gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={tassels}
-                      onChange={(e) => setTassels(e.target.checked)}
-                      className="accent-[#134E4A] w-4 h-4"
-                    />
-                    Handcrafted Silk Tassels (Kuchus)
-                  </span>
-                  <span className="text-xs font-semibold text-[#134E4A]">
-                    +{tasselsPrice.formatted}
-                  </span>
-                </label>
-              </div>
+              {(saree.allowFallPico || saree.allowTassels) && (
+                <div className="space-y-2.5">
+                  {saree.allowFallPico && (
+                    <label className="flex items-center justify-between gap-2.5 text-sm text-[#1C1917] cursor-pointer">
+                      <span className="flex items-center gap-2.5">
+                        <input
+                          type="checkbox"
+                          checked={fallPico}
+                          onChange={(e) => setFallPico(e.target.checked)}
+                          className="accent-[#134E4A] w-4 h-4"
+                        />
+                        Hand-Finished Falls &amp; Pico
+                      </span>
+                      <span className="text-xs font-semibold text-[#134E4A]">
+                        +{fallPicoPrice.formatted}
+                      </span>
+                    </label>
+                  )}
+
+                  {saree.allowTassels && (
+                    <label className="flex items-center justify-between gap-2.5 text-sm text-[#1C1917] cursor-pointer">
+                      <span className="flex items-center gap-2.5">
+                        <input
+                          type="checkbox"
+                          checked={tassels}
+                          onChange={(e) => setTassels(e.target.checked)}
+                          className="accent-[#134E4A] w-4 h-4"
+                        />
+                        Handcrafted Silk Tassels
+                      </span>
+                      <span className="text-xs font-semibold text-[#134E4A]">
+                        +{tasselsPrice.formatted}
+                      </span>
+                    </label>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
@@ -369,7 +451,7 @@ export function SareeDetailClient({
                     }
                     className="w-full bg-white border border-[#D6C7B2] rounded-lg px-3 py-2"
                   >
-                    <option value="Unstitched">Unstitched Blouse Piece</option>
+                    <option value="Unstitched">Unstitched (80 cm piece)</option>
                     <option value="Custom Stitching">
                       Custom Stitching (CRM Follow-up)
                     </option>
@@ -377,7 +459,7 @@ export function SareeDetailClient({
                 </div>
                 <div>
                   <label className="block text-[#57534E] mb-1">
-                    Tailoring / Delivery Notes
+                    Tailoring / Occasion Notes
                   </label>
                   <input
                     type="text"
@@ -399,16 +481,27 @@ export function SareeDetailClient({
               </div>
             ) : isReserved ? (
               <div className="w-full py-4 px-6 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-center text-xs font-medium">
-                Currently Reserved in Another Buyer&apos;s Checkout (15m Lock)
+                Currently Reserved in Another Buyer&apos;s Checkout (15m Hold)
               </div>
             ) : (
-              <button
-                onClick={() => setCheckoutOpen(true)}
-                className="w-full py-4 px-6 rounded-xl bg-[#134E4A] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#0F3D3E] transition"
-              >
-                Claim This 1-of-1 Saree •{" "}
-                {formatMoney(liveDisplayTotal, initialDisplayPrice.currency)}
-              </button>
+              <>
+                <button
+                  onClick={() => setCheckoutOpen(true)}
+                  className="flex-1 py-4 px-6 rounded-xl bg-[#134E4A] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#0F3D3E] transition"
+                >
+                  Claim This 1-of-1 Saree •{" "}
+                  {formatMoney(liveDisplayTotal, effectiveDisplay.currency)}
+                </button>
+                {isExclusives && (
+                  <Link
+                    href={`/contact?sku=${saree.sku}&topic=Custom+Exclusives+Consultation`}
+                    className="py-4 px-5 rounded-xl bg-[#2B0F1A] text-[#F3E5AB] border border-[#D4AF37]/60 text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 hover:bg-[#3B1524] transition"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    Customise Yours / Book a Call
+                  </Link>
+                )}
+              </>
             )}
           </div>
 
@@ -419,7 +512,7 @@ export function SareeDetailClient({
             </span>
             <span className="flex items-center gap-1.5">
               <Truck className="w-4 h-4 text-[#134E4A]" />
-              {countryInfo.deliveryEstimate}
+              Standard or Express Shipping
             </span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#134E4A]" />
@@ -429,7 +522,7 @@ export function SareeDetailClient({
         </div>
       </div>
 
-      {/* Checkout Modal */}
+      {/* Checkout Modal (MoM Section 7: Only Standard & Express options) */}
       {checkoutOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-[#FAF7F2] border border-[#D6C7B2] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
@@ -525,6 +618,46 @@ export function SareeDetailClient({
                     className="bg-white border border-[#D6C7B2] rounded-lg px-3 py-2.5"
                   />
                 </div>
+
+                {/* Two Shipping Options Only: Standard & Express */}
+                <div className="pt-1 space-y-2">
+                  <span className="block font-semibold text-[#1C1917] uppercase tracking-wider text-[11px]">
+                    Select Shipping Speed (Paid by Customer)
+                  </span>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShippingMethod("standard")}
+                      className={`p-3 rounded-xl border text-left transition ${
+                        shippingMethod === "standard"
+                          ? "border-[#134E4A] bg-[#134E4A]/5"
+                          : "border-[#D6C7B2] bg-white"
+                      }`}
+                    >
+                      <p className="font-semibold text-[#1C1917]">Standard</p>
+                      <p className="text-[11px] text-[#57534E]">
+                        Economical •{" "}
+                        {countryCode === "IN" ? "5–7 Days" : "7–10 Days"}
+                      </p>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShippingMethod("express")}
+                      className={`p-3 rounded-xl border text-left transition ${
+                        shippingMethod === "express"
+                          ? "border-[#134E4A] bg-[#134E4A]/5"
+                          : "border-[#D6C7B2] bg-white"
+                      }`}
+                    >
+                      <p className="font-semibold text-[#1C1917]">Express</p>
+                      <p className="text-[11px] text-[#57534E]">
+                        Fastest Insured •{" "}
+                        {countryCode === "IN" ? "2–3 Days" : "4–6 Days"}
+                      </p>
+                    </button>
+                  </div>
+                </div>
+
                 <input
                   placeholder="Optional Gift Message"
                   value={giftMessage}
@@ -534,7 +667,7 @@ export function SareeDetailClient({
                 <p className="text-[11px] text-[#78716C]">
                   <Lock className="w-3 h-3 inline mr-1" />
                   Final currency &amp; multiplier are locked to your shipping
-                  destination country ({countryInfo.name}).
+                  destination ({countryInfo.name}).
                 </p>
                 <button
                   disabled={loading}
@@ -542,7 +675,7 @@ export function SareeDetailClient({
                   className="w-full py-3.5 rounded-xl bg-[#134E4A] text-white uppercase tracking-[0.16em] font-semibold hover:bg-[#0F3D3E] transition"
                 >
                   {loading
-                    ? "Locking 1-of-1 Saree & Fetching Envia Rates..."
+                    ? "Locking 1-of-1 Saree & Calculating Shipping..."
                     : "Continue to Razorpay Summary"}
                 </button>
               </form>
@@ -564,7 +697,7 @@ export function SareeDetailClient({
                   {orderSummary.addOnCost > 0 && (
                     <div className="flex justify-between">
                       <span className="text-[#57534E]">
-                        Finishing Add-Ons (Fall/Pico / Tassels)
+                        Finishing Add-Ons (Falls/Pico / Tassels)
                       </span>
                       <span>
                         +{formatMoney(orderSummary.addOnCost, orderSummary.currency)}
@@ -573,12 +706,11 @@ export function SareeDetailClient({
                   )}
                   <div className="flex justify-between">
                     <span className="text-[#57534E]">
-                      Shipping ({orderSummary.carrier})
+                      Shipping ({orderSummary.shippingLabel} •{" "}
+                      {orderSummary.estimatedDays})
                     </span>
                     <span>
-                      {orderSummary.shippingCost === 0
-                        ? "Complimentary"
-                        : formatMoney(orderSummary.shippingCost, orderSummary.currency)}
+                      {formatMoney(orderSummary.shippingCost, orderSummary.currency)}
                     </span>
                   </div>
                   <div className="border-t border-[#E5DDD0] pt-2 flex justify-between text-sm font-semibold">
@@ -600,7 +732,7 @@ export function SareeDetailClient({
                 >
                   <Sparkles className="w-4 h-4" />
                   {loading
-                    ? "Verifying Razorpay Payment & Generating Envia AWB..."
+                    ? "Verifying Razorpay Payment & Generating AWB..."
                     : `Complete Razorpay Payment (${
                         orderSummary.razorpayMode === "demo" ? "Demo Mode" : "Live"
                       })`}
@@ -616,8 +748,8 @@ export function SareeDetailClient({
                 </h3>
                 <p className="text-xs text-[#57534E]">
                   Your order <strong>{orderSummary?.orderNumber}</strong> is
-                  confirmed, this saree is now marked Sold Out, and your Envia
-                  AWB + CRM record have been created.
+                  confirmed, this saree is now marked Sold Out, and your AWB +
+                  CRM record have been created.
                 </p>
                 <div className="flex gap-3 justify-center pt-2">
                   <Link

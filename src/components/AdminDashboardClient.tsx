@@ -77,15 +77,24 @@ export function AdminDashboardClient({
   const [replyText, setReplyText] = useState("");
   const [platformFilter, setPlatformFilter] = useState("All");
 
-  // New Saree Form State
+  // New Saree Form State (aligned with Peacock Hue MoM)
   const [title, setTitle] = useState("");
   const [sku, setSku] = useState("");
-  const [occasion, setOccasion] = useState<"Casual Wear" | "Party Wear">(
-    "Party Wear"
+  const [occasion, setOccasion] = useState<"Casual Wear" | "Festive">(
+    "Festive"
   );
-  const [tier, setTier] = useState<"Standard" | "Premium">("Standard");
-  const [baseInrPrice, setBaseInrPrice] = useState("21500");
+  const [brand, setBrand] = useState<"Collectives" | "Exclusives">(
+    "Collectives"
+  );
+  const [baseInrPrice, setBaseInrPrice] = useState("18500");
+  const [saleInrPrice, setSaleInrPrice] = useState("");
   const [silkType, setSilkType] = useState("Pure Mulberry Silk");
+  const [pattern, setPattern] = useState("Floral Vine");
+  const [border, setBorder] = useState("Zari & Resham Border");
+  const [blouseType, setBlouseType] = useState("Embroidered Unstitched");
+  const [weightGrams, setWeightGrams] = useState("520");
+  const [allowFallPico, setAllowFallPico] = useState(true);
+  const [allowTassels, setAllowTassels] = useState(true);
   const [embroideryCraft, setEmbroideryCraft] = useState(
     "Hand-worked Resham & Zardozi"
   );
@@ -130,9 +139,16 @@ export function AdminDashboardClient({
         title,
         sku: sku || undefined,
         occasion,
-        tier,
+        brand,
         baseInrPrice: Number(baseInrPrice),
+        saleInrPrice: saleInrPrice ? Number(saleInrPrice) : null,
         silkType,
+        pattern,
+        border,
+        blouseType,
+        weightGrams: Number(weightGrams || 520),
+        allowFallPico,
+        allowTassels,
         embroideryCraft,
         color,
         description,
@@ -476,26 +492,82 @@ export function AdminDashboardClient({
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
+              <input
+                type="number"
+                placeholder="Sale INR Price (optional)"
+                value={saleInrPrice}
+                onChange={(e) => setSaleInrPrice(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+              />
+              <input
+                type="number"
+                placeholder="Weight (grams)"
+                value={weightGrams}
+                onChange={(e) => setWeightGrams(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
               <select
                 value={occasion}
                 onChange={(e) =>
-                  setOccasion(e.target.value as "Casual Wear" | "Party Wear")
+                  setOccasion(e.target.value as "Casual Wear" | "Festive")
                 }
                 className="border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
               >
                 <option value="Casual Wear">Casual Wear</option>
-                <option value="Party Wear">Party Wear</option>
+                <option value="Festive">Festive</option>
               </select>
               <select
-                value={tier}
+                value={brand}
                 onChange={(e) =>
-                  setTier(e.target.value as "Standard" | "Premium")
+                  setBrand(e.target.value as "Collectives" | "Exclusives")
                 }
                 className="border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
               >
-                <option value="Standard">Standard (15k–25k)</option>
-                <option value="Premium">Premium (40k+)</option>
+                <option value="Collectives">Peacock Hue Collectives</option>
+                <option value="Exclusives">Peacock Hue Exclusives</option>
               </select>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                placeholder="Pattern (e.g. Floral Vine)"
+                value={pattern}
+                onChange={(e) => setPattern(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+              />
+              <input
+                placeholder="Border (e.g. Scalloped Zari)"
+                value={border}
+                onChange={(e) => setBorder(e.target.value)}
+                className="border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+              />
+            </div>
+            <input
+              placeholder="Blouse Type (e.g. Embroidered Unstitched)"
+              value={blouseType}
+              onChange={(e) => setBlouseType(e.target.value)}
+              className="w-full border border-[#D6C7B2] rounded-lg px-3 py-2 bg-[#FAF7F2]"
+            />
+            <div className="flex flex-wrap gap-4 py-1">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={allowFallPico}
+                  onChange={(e) => setAllowFallPico(e.target.checked)}
+                  className="accent-[#134E4A] w-4 h-4"
+                />
+                Enable Falls &amp; Pico
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={allowTassels}
+                  onChange={(e) => setAllowTassels(e.target.checked)}
+                  className="accent-[#134E4A] w-4 h-4"
+                />
+                Enable Tassels
+              </label>
             </div>
             <input
               placeholder="Silk Type"
@@ -601,8 +673,8 @@ export function AdminDashboardClient({
                   <div>
                     <p className="font-serif text-base text-[#1C1917]">{s.title}</p>
                     <p className="text-[#78716C]">
-                      {s.sku} • {s.occasion} • {s.tier} • ₹
-                      {s.baseInrPrice.toLocaleString("en-IN")}
+                      {s.sku} • {s.brand} • {s.occasion} • ₹
+                      {(s.saleInrPrice || s.baseInrPrice).toLocaleString("en-IN")}
                     </p>
                   </div>
                 </div>
@@ -658,6 +730,7 @@ export function AdminDashboardClient({
               <option value="AE">UAE (USD)</option>
               <option value="EU">European Union (USD)</option>
               <option value="AU">Australia (USD)</option>
+              <option value="NZ">New Zealand (USD)</option>
             </select>
 
             <select

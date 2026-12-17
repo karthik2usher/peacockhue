@@ -20,11 +20,23 @@ export default async function SareeDetailPage({
     notFound();
   }
 
-  const displayPrice = calculateDisplayPrice(
+  const hasSale =
+    Boolean(saree.saleInrPrice) &&
+    Number(saree.saleInrPrice) < saree.baseInrPrice;
+
+  const baseDisplayPrice = calculateDisplayPrice(
     saree.baseInrPrice,
     activeCountry.code,
     db.settings
   );
+  const saleDisplayPrice = hasSale
+    ? calculateDisplayPrice(
+        Number(saree.saleInrPrice),
+        activeCountry.code,
+        db.settings
+      )
+    : null;
+
   const fallPicoPrice = calculateDisplayPrice(
     db.settings.fallPicoFeeInr ?? 750,
     activeCountry.code,
@@ -39,7 +51,8 @@ export default async function SareeDetailPage({
   return (
     <SareeDetailClient
       saree={saree}
-      initialDisplayPrice={displayPrice}
+      baseDisplayPrice={baseDisplayPrice}
+      saleDisplayPrice={saleDisplayPrice}
       fallPicoPrice={fallPicoPrice}
       tasselsPrice={tasselsPrice}
       initialCountryCode={activeCountry.code}

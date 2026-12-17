@@ -35,16 +35,16 @@ export default async function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
-                href="/collections?occasion=Party+Wear"
+                href="/collections?brand=Collectives"
                 className="px-7 py-3.5 rounded-lg bg-[#D4AF37] text-[#1C1917] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E5C158] transition"
               >
-                Explore Party Wear
+                Explore Collectives
               </Link>
               <Link
-                href="/collections?occasion=Casual+Wear"
+                href="/collections?brand=Exclusives"
                 className="px-7 py-3.5 rounded-lg border border-[#F5EFE6]/50 text-[#FAF7F2] text-xs uppercase tracking-[0.18em] hover:bg-white/10 transition"
               >
-                Explore Casual Wear
+                Explore Exclusives
               </Link>
             </div>
           </div>
@@ -90,59 +90,59 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Occasion & Range Showcase */}
+      {/* Two Brands Under One Website: Collectives vs Exclusives */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs uppercase tracking-[0.2em] text-[#8C6D46]">
-            Curated By Occasion &amp; Craft
+            Two Signature Identities
           </span>
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#1C1917]">
-            Two Worlds of Hand-Embroidered Silk
+            Peacock Hue Collectives &amp; Exclusives
           </h2>
         </div>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
           <Link
-            href="/collections?occasion=Casual+Wear"
+            href="/collections?brand=Collectives"
             className="group relative rounded-2xl overflow-hidden border border-[#E5DDD0] bg-white p-8 flex flex-col justify-between min-h-[260px] hover:border-[#134E4A] transition"
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#134E4A] font-medium">
-                Standard &amp; Everyday Luxury
+                Minimal • Modern • Clean Discovery
               </span>
               <h3 className="mt-2 font-serif text-3xl text-[#1C1917]">
-                Casual Wear Silk
+                Peacock Hue Collectives
               </h3>
               <p className="mt-3 text-sm text-[#57534E] leading-relaxed">
-                Breathable mulberry, matka, and crepe silks with delicate aari,
-                chikankari, and resham borders—effortless elegance for daytime
-                and intimate gatherings.
+                Our main collection of effortless pure silk sarees—crafted for
+                first-time buyers, gifting, bridesmaids, and modern Casual &amp;
+                Festive wear starting from ₹10,000–₹20,000.
               </p>
             </div>
             <span className="mt-6 text-xs uppercase tracking-[0.18em] text-[#134E4A] font-semibold group-hover:underline">
-              Browse Casual Wear →
+              Shop Collectives →
             </span>
           </Link>
 
           <Link
-            href="/collections?occasion=Party+Wear"
-            className="group relative rounded-2xl overflow-hidden border border-[#D4AF37]/40 bg-[#1C1917] text-[#FAF7F2] p-8 flex flex-col justify-between min-h-[260px] hover:border-[#D4AF37] transition"
+            href="/collections?brand=Exclusives"
+            className="group relative rounded-2xl overflow-hidden border border-[#D4AF37]/60 bg-gradient-to-br from-[#2B0F1A] via-[#1C1917] to-[#0F3D3E] text-[#FAF7F2] p-8 flex flex-col justify-between min-h-[260px] hover:border-[#D4AF37] transition"
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-medium">
-                Festive &amp; Premium 40k+
+                Royal • Custom Embroidery • Bespoke
               </span>
               <h3 className="mt-2 font-serif text-3xl text-white">
-                Party Wear Silk
+                Peacock Hue Exclusives
               </h3>
-              <p className="mt-3 text-sm text-[#D6D3D1] leading-relaxed">
-                Heirloom-grade kasab, zardozi, pearl, and badla handwork on
-                luminous pure silk—commanding evening presence without heavy
-                Kanjivaram bulk.
+              <p className="mt-3 text-sm text-[#E7E0D6] leading-relaxed">
+                A smaller, royal capsule of heirloom hand-embroidered pure silk
+                creations—featuring Customise Yours &amp; Book a Call journeys
+                for bespoke occasions.
               </p>
             </div>
             <span className="mt-6 text-xs uppercase tracking-[0.18em] text-[#D4AF37] font-semibold group-hover:underline">
-              Browse Party Wear →
+              Explore Exclusives &amp; Customise →
             </span>
           </Link>
         </div>

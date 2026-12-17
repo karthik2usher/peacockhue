@@ -1,5 +1,5 @@
-export type Occasion = "Casual Wear" | "Party Wear";
-export type Tier = "Standard" | "Premium";
+export type Occasion = "Casual Wear" | "Festive";
+export type BrandLine = "Collectives" | "Exclusives";
 export type SareeStatus = "available" | "reserved" | "sold";
 export type CurrencyCode = "INR" | "USD";
 
@@ -9,18 +9,24 @@ export interface Saree {
   title: string;
   slug: string;
   occasion: Occasion;
-  tier: Tier;
+  brand: BrandLine;
   baseInrPrice: number;
+  saleInrPrice?: number | null;
   color: string;
   silkType: string;
+  pattern: string;
+  border: string;
+  blouseType: string;
   embroideryCraft: string;
   blouseDetails: string;
   dimensions: string;
+  blouseLength: string;
   weightGrams: number;
+  allowFallPico: boolean;
+  allowTassels: boolean;
   careInstructions: string;
   description: string;
   images: string[];
-  videoUrl?: string;
   status: SareeStatus;
   lockedUntil?: string | null;
   lockedBySession?: string | null;

@@ -4,6 +4,7 @@ import { getActiveCountry } from "@/lib/geo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { GdprBanner } from "@/components/GdprBanner";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 export const metadata: Metadata = {
   title: "PeacockHue | Pure Silk Hand-Embroidered 1-of-1 Sarees",
@@ -24,6 +25,7 @@ export default async function RootLayout({
         <SiteHeader activeCountry={activeCountry} />
         <main className="flex-1">{children}</main>
         <SiteFooter activeCountry={activeCountry} />
+        <FloatingWhatsApp />
         <GdprBanner showForRegion={activeCountry.isEuOrUk} />
       </body>
     </html>

@@ -36,17 +36,24 @@ export async function POST(req: Request) {
     sku: String(body.sku || `PH-${Date.now().toString().slice(-4)}`),
     title,
     slug,
-    occasion: body.occasion === "Party Wear" ? "Party Wear" : "Casual Wear",
-    tier: body.tier === "Premium" ? "Premium" : "Standard",
+    occasion: body.occasion === "Festive" ? "Festive" : "Casual Wear",
+    brand: body.brand === "Exclusives" ? "Exclusives" : "Collectives",
     baseInrPrice,
+    saleInrPrice: body.saleInrPrice ? Number(body.saleInrPrice) : null,
     color: String(body.color || "Peacock Teal"),
     silkType: String(body.silkType || "Pure Mulberry Silk"),
+    pattern: String(body.pattern || "Hand-Embroidered Motif"),
+    border: String(body.border || "Zari & Resham Border"),
+    blouseType: String(body.blouseType || "Embroidered Unstitched"),
     embroideryCraft: String(body.embroideryCraft || "Hand-worked Resham & Zardozi"),
     blouseDetails: String(
-      body.blouseDetails || "1m Pure Silk Unstitched Blouse Piece"
+      body.blouseDetails || "80 cm Pure Silk Unstitched Blouse Piece"
     ),
-    dimensions: String(body.dimensions || "5.5m Saree + 1m Blouse Piece"),
+    dimensions: String(body.dimensions || "6.3 metres × 44 inches"),
+    blouseLength: String(body.blouseLength || "80 cm"),
     weightGrams: Number(body.weightGrams || 550),
+    allowFallPico: body.allowFallPico !== false,
+    allowTassels: body.allowTassels !== false,
     careInstructions: String(
       body.careInstructions || "Dry clean only. Store in unbleached muslin."
     ),
@@ -58,7 +65,6 @@ export async function POST(req: Request) {
       Array.isArray(body.images) && body.images.length > 0
         ? body.images
         : ["/images/sarees/teal-resham.jpg", "/images/sarees/detail-weave.svg"],
-    videoUrl: body.videoUrl ? String(body.videoUrl) : undefined,
     status: "available",
     featured: Boolean(body.featured),
     createdAt: new Date().toISOString(),

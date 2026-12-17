@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function CollectionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ occasion?: string; tier?: string; status?: string }>;
+  searchParams: Promise<{ occasion?: string; brand?: string; status?: string }>;
 }) {
   const params = await searchParams;
   const db = await readDb();
@@ -21,7 +21,7 @@ export default async function CollectionsPage({
       currency={activeCountry.currency}
       settings={db.settings}
       initialOccasion={params.occasion || "All"}
-      initialTier={params.tier || "All"}
+      initialBrand={params.brand || "All"}
       initialStatus={params.status || "All"}
     />
   );

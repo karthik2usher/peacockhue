@@ -76,9 +76,19 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     currency: "USD",
     isEuOrUk: false,
     shippingBanner: "Express Delivery to Australia • 5–8 Business Days",
-    deliveryEstimate: "5–8 Business Days via Envia / Aramex Express",
+    deliveryEstimate: "5–8 Business Days via Envia Express",
     customsNote:
       "Australian import duties/GST, if applicable, are borne by the buyer.",
+  },
+  {
+    code: "NZ",
+    name: "New Zealand",
+    currency: "USD",
+    isEuOrUk: false,
+    shippingBanner: "Express Delivery to New Zealand • 6–9 Business Days",
+    deliveryEstimate: "6–9 Business Days via Envia Express",
+    customsNote:
+      "New Zealand import duties/GST, if applicable, are borne by the buyer.",
   },
 ];
 

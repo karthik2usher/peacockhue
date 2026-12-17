@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readDb, writeDb } from "@/lib/db";
 import { calculateDisplayPrice, normalizeCountryCode } from "@/lib/pricing";
-import { createRazorpayOrder, getEnviaShippingQuote } from "@/lib/integrations";
+import { createRazorpayOrder, getEnviaShippingOptions } from "@/lib/integrations";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -38,37 +38,47 @@ export async function POST(req: Request) {
     );
   }
 
-  // Server-side checkout price lock against SHIPPING destination country
+  // Server-side checkout price lock against SHIPPING destination country (uses sale price if active)
+  const effectiveInrPrice =
+    saree.saleInrPrice && saree.saleInrPrice < saree.baseInrPrice
+      ? saree.saleInrPrice
+      : saree.baseInrPrice;
   const shippingCountry = normalizeCountryCode(body.shippingAddress?.countryCode);
   const price = calculateDisplayPrice(
-    saree.baseInrPrice,
+    effectiveInrPrice,
     shippingCountry,
     db.settings
   );
 
-  const shippingQuote = await getEnviaShippingQuote({
+  const shippingOptions = await getEnviaShippingOptions({
     countryCode: shippingCountry,
     postalCode: String(body.shippingAddress?.postalCode || ""),
     weightGrams: saree.weightGrams,
   });
 
-  const fallPicoCost = body.tailoringOptions?.fallPico
-    ? calculateDisplayPrice(
-        db.settings.fallPicoFeeInr ?? 750,
-        shippingCountry,
-        db.settings
-      ).amount
-    : 0;
-  const tasselsCost = body.tailoringOptions?.tassels
-    ? calculateDisplayPrice(
-        db.settings.tasselsFeeInr ?? 1200,
-        shippingCountry,
-        db.settings
-      ).amount
-    : 0;
+  const selectedSpeed =
+    body.shippingMethod === "express" ? "express" : "standard";
+  const selectedShipping = shippingOptions[selectedSpeed];
+
+  const fallPicoCost =
+    saree.allowFallPico && body.tailoringOptions?.fallPico
+      ? calculateDisplayPrice(
+          db.settings.fallPicoFeeInr ?? 750,
+          shippingCountry,
+          db.settings
+        ).amount
+      : 0;
+  const tasselsCost =
+    saree.allowTassels && body.tailoringOptions?.tassels
+      ? calculateDisplayPrice(
+          db.settings.tasselsFeeInr ?? 1200,
+          shippingCountry,
+          db.settings
+        ).amount
+      : 0;
   const addOnCost = fallPicoCost + tasselsCost;
 
-  const totalAmount = price.amount + addOnCost + shippingQuote.cost;
+  const totalAmount = price.amount + addOnCost + selectedShipping.cost;
   const orderNumber = `PH-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
   const razorpay = await createRazorpayOrder({
@@ -94,12 +104,13 @@ export async function POST(req: Request) {
       currency: price.currency,
       sareeAmount: price.amount,
       addOnCost,
-      shippingCost: shippingQuote.cost,
+      shippingCost: selectedShipping.cost,
       totalAmount,
       multiplierApplied: price.multiplierApplied,
       shippingCountry,
     },
-    shippingQuote,
+    shippingOptions,
+    selectedShipping,
     razorpay,
   });
 }

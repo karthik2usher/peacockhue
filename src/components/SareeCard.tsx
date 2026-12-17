@@ -11,14 +11,36 @@ export function SareeCard({
   countryCode: string;
   settings: MultiplierSettings;
 }) {
-  const price = calculateDisplayPrice(saree.baseInrPrice, countryCode, settings);
+  const hasSale =
+    Boolean(saree.saleInrPrice) &&
+    Number(saree.saleInrPrice) < saree.baseInrPrice;
+  const basePrice = calculateDisplayPrice(
+    saree.baseInrPrice,
+    countryCode,
+    settings
+  );
+  const salePrice = hasSale
+    ? calculateDisplayPrice(Number(saree.saleInrPrice), countryCode, settings)
+    : null;
+  const discountPct = hasSale
+    ? Math.round(
+        ((saree.baseInrPrice - Number(saree.saleInrPrice)) /
+          saree.baseInrPrice) *
+          100
+      )
+    : 0;
+
   const isSold = saree.status === "sold";
   const isReserved = saree.status === "reserved";
 
   return (
     <Link
       href={`/sarees/${saree.slug}`}
-      className="group block bg-white border border-[#EAE2D6] rounded-xl overflow-hidden hover:shadow-lg transition duration-300"
+      className={`group block bg-white border rounded-xl overflow-hidden hover:shadow-lg transition duration-300 ${
+        saree.brand === "Exclusives"
+          ? "border-[#D4AF37]/60"
+          : "border-[#EAE2D6]"
+      }`}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[#F3ECE1]">
         <img
@@ -27,16 +49,15 @@ export function SareeCard({
           className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
         />
 
-        {/* Tier & Exclusivity Badges */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           <span
             className={`px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-medium ${
-              saree.tier === "Premium"
-                ? "bg-[#1C1917] text-[#F3E5AB]"
-                : "bg-white/90 text-[#1C1917]"
+              saree.brand === "Exclusives"
+                ? "bg-[#2B0F1A] text-[#F3E5AB] border border-[#D4AF37]/50"
+                : "bg-white/95 text-[#1C1917]"
             }`}
           >
-            {saree.tier}
+            {saree.brand}
           </span>
           <span className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider bg-[#134E4A]/90 text-white">
             1-of-1
@@ -70,14 +91,32 @@ export function SareeCard({
           {saree.silkType} • {saree.color}
         </p>
         <p className="mt-0.5 text-[11px] text-[#78716C] line-clamp-1">
-          {saree.embroideryCraft}
+          {saree.border} • {saree.blouseType}
         </p>
-        <div className="mt-3 pt-2.5 border-t border-[#F3ECE1] flex items-center justify-between">
-          <span className="text-base font-semibold text-[#1C1917]">
-            {price.formatted}
-          </span>
-          <span className="text-[11px] text-[#134E4A] font-medium group-hover:underline">
-            {isSold ? "View Archive →" : "Explore Piece →"}
+        <div className="mt-3 pt-2.5 border-t border-[#F3ECE1] flex items-start justify-between gap-2">
+          <div>
+            {salePrice ? (
+              <>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-base font-semibold text-[#1C1917]">
+                    {salePrice.formatted}
+                  </span>
+                  <span className="text-xs line-through text-[#A8A29E]">
+                    {basePrice.formatted}
+                  </span>
+                </div>
+                <span className="text-[10px] font-semibold text-[#134E4A] block">
+                  Save {discountPct}% • Limited Offer
+                </span>
+              </>
+            ) : (
+              <span className="text-base font-semibold text-[#1C1917]">
+                {basePrice.formatted}
+              </span>
+            )}
+          </div>
+          <span className="text-[11px] text-[#134E4A] font-medium group-hover:underline pt-0.5">
+            {isSold ? "Archive →" : "Explore →"}
           </span>
         </div>
       </div>

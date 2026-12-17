@@ -73,74 +73,50 @@ export function verifyRazorpaySignature(params: {
 }
 
 /**
- * Envia Multi-Carrier Shipping Quote & Label Generation
- * Uses live Envia API when ENVIA_API_TOKEN is set; otherwise provides realistic India/Global quotes.
+ * Envia Multi-Carrier Shipping Quote (Returns exactly 2 options: Standard & Express)
  */
-export async function getEnviaShippingQuote(params: {
+export async function getEnviaShippingOptions(params: {
   countryCode: string;
   postalCode: string;
   weightGrams: number;
-}) {
+}): Promise<{
+  currency: CurrencyCode;
+  standard: { label: string; cost: number; estimatedDays: string };
+  express: { label: string; cost: number; estimatedDays: string };
+}> {
   const isIndia = params.countryCode === "IN";
-  const token = process.env.ENVIA_API_TOKEN;
 
-  if (token) {
-    try {
-      const res = await fetch("https://api.envia.com/ship/rate/", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          origin: {
-            name: "PeacockHue Studio",
-            country: "IN",
-            postalCode: "560001",
-          },
-          destination: {
-            country: params.countryCode === "EU" ? "FR" : params.countryCode,
-            postalCode: params.postalCode || "10001",
-          },
-          packages: [
-            {
-              content: "Hand-embroidered Pure Silk Saree (HSN 5007)",
-              amount: 1,
-              type: "box",
-              weight: Math.max(0.5, params.weightGrams / 1000),
-              weightUnit: "KG",
-              lengthUnit: "CM",
-              dimensions: { length: 35, width: 28, height: 6 },
-            },
-          ],
-        }),
-      });
-      if (res.ok) {
-        const json = await res.json();
-        const firstRate = json?.data?.[0];
-        if (firstRate) {
-          return {
-            mode: "live" as const,
-            carrier: `${firstRate.carrier} (${firstRate.service}) via Envia`,
-            cost: isIndia ? 0 : Math.ceil(Number(firstRate.totalPrice || 35)),
-            currency: isIndia ? ("INR" as const) : ("USD" as const),
-            estimatedDays: firstRate.deliveryEstimate || (isIndia ? "3–5 days" : "5–8 days"),
-          };
-        }
-      }
-    } catch {
-      // Fall back gracefully to standard slab if live call fails
-    }
+  if (isIndia) {
+    return {
+      currency: "INR",
+      standard: {
+        label: "Standard Delivery",
+        cost: 150,
+        estimatedDays: "5–7 Business Days",
+      },
+      express: {
+        label: "Express Insured Air",
+        cost: 350,
+        estimatedDays: "2–3 Business Days",
+      },
+    };
   }
 
+  const baseStd = params.countryCode === "AE" ? 20 : 30;
+  const baseExp = params.countryCode === "AE" ? 35 : 50;
+
   return {
-    mode: "demo" as const,
-    carrier: isIndia
-      ? "Blue Dart / Delhivery Insured (via Envia)"
-      : "Aramex / DHL Express International (via Envia)",
-    cost: isIndia ? 0 : params.countryCode === "AE" ? 25 : 35,
-    currency: isIndia ? ("INR" as const) : ("USD" as const),
-    estimatedDays: isIndia ? "3–5 Business Days" : "5–8 Business Days",
+    currency: "USD",
+    standard: {
+      label: "Standard International",
+      cost: baseStd,
+      estimatedDays: "7–10 Business Days",
+    },
+    express: {
+      label: "Express International",
+      cost: baseExp,
+      estimatedDays: "4–6 Business Days",
+    },
   };
 }
 
