@@ -37,11 +37,11 @@ export default async function HomePage() {
           </div>
           <div className="flex items-center gap-3">
             <Award className="w-5 h-5 text-[#134E4A] shrink-0" />
-            <span>Strictly 1-of-1 Non-Repeating Designs</span>
+            <span>Strictly One Design Per Saree &amp; Colour</span>
           </div>
           <div className="flex items-center gap-3">
             <Globe2 className="w-5 h-5 text-[#134E4A] shrink-0" />
-            <span>Insured Envia India &amp; Global Delivery</span>
+            <span>Tracked Envia India &amp; Global Delivery</span>
           </div>
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#134E4A] shrink-0" />

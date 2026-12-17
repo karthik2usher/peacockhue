@@ -194,7 +194,7 @@ export default async function ExclusivesPage() {
                 </p>
                 <p className="text-[#D6D3D1] mt-1">
                   Assigned a singular SKU never repeated again, packed in
-                  unbleached muslin and shipped insured via Envia.
+                  unbleached muslin and shipped via Envia.
                 </p>
               </div>
             </div>
@@ -233,7 +233,7 @@ export default async function ExclusivesPage() {
         </div>
       </section>
 
-      {/* Envia Insured Packaging & Global Delivery Strip */}
+      {/* Envia Packaging & Global Delivery Strip */}
       <section className="bg-[#0B0508] text-[#FAF7F2] border-t border-[#D4AF37]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
           <div className="flex items-start gap-3">
@@ -255,7 +255,7 @@ export default async function ExclusivesPage() {
                 Standard &amp; Express via Envia
               </p>
               <p className="text-[#A8A29E] mt-1">
-                Choose between economical Standard or fastest Express insured air
+                Choose between economical Standard or fastest Express air
                 delivery at checkout.
               </p>
             </div>

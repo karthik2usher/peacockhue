@@ -24,14 +24,14 @@ export default function PoliciesPage() {
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0]">
             <p className="font-semibold text-[#134E4A]">Standard Shipping</p>
             <p className="mt-1 text-[#57534E]">
-              Automatically selects the most economical insured mid-to-low-cost
+              Automatically selects the most economical mid-to-low-cost
               Envia courier service (5–7 days in India • 7–10 days worldwide).
             </p>
           </div>
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0]">
             <p className="font-semibold text-[#134E4A]">Express Shipping</p>
             <p className="mt-1 text-[#57534E]">
-              Automatically selects the fastest eligible insured Envia air
+              Automatically selects the fastest eligible Envia air
               courier (2–3 days in India • 4–6 days worldwide).
             </p>
           </div>

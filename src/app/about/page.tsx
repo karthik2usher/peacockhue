@@ -33,17 +33,17 @@ export default function AboutPage() {
     },
     {
       num: "04",
-      title: "Insured Global Dispatch",
+      title: "Tracked Global Dispatch",
       img: "/images/sarees/emerald-zardosi.jpg",
-      desc: "Wrapped in unbleached muslin and luxury keepsake boxes, your saree ships insured via Envia across India (2–7 days) and worldwide to USA, Canada, UK, UAE, EU, Australia & New Zealand.",
+      desc: "Wrapped in unbleached muslin and luxury keepsake boxes, your saree ships via Envia across India (2–7 days) and worldwide to USA, Canada, UK, UAE, EU, Australia & New Zealand.",
     },
   ];
 
   const whyUs = [
     {
       icon: <Award className="w-5 h-5 text-[#134E4A]" />,
-      title: "Strictly 1-of-1 (Never Repeated)",
-      desc: "Once a saree is claimed, it moves permanently to our Sold Archive. You will never see your exact design on anyone else.",
+      title: "One Design Per Saree & Colour",
+      desc: "Strictly one design per saree and per colour. Once claimed, it moves permanently to our Sold Archive and is never repeated.",
     },
     {
       icon: <Feather className="w-5 h-5 text-[#134E4A]" />,
@@ -63,7 +63,7 @@ export default function AboutPage() {
     {
       icon: <Globe2 className="w-5 h-5 text-[#134E4A]" />,
       title: "Seamless Global Checkout",
-      desc: "Automatic INR pricing in India and USD worldwide with insured Envia Standard & Express delivery.",
+      desc: "Automatic INR pricing in India and USD worldwide with tracked Envia Standard & Express delivery.",
     },
     {
       icon: <ShieldCheck className="w-5 h-5 text-[#134E4A]" />,
@@ -318,7 +318,7 @@ export default function AboutPage() {
             </h3>
             <p className="text-xs leading-relaxed text-[#57534E]">
               Every saree is weighed individually with a 150g protective box
-              buffer and shipped insured via <strong>Envia</strong> across{" "}
+              buffer and shipped via <strong>Envia</strong> across{" "}
               <strong>India</strong> (INR) and{" "}
               <strong>
                 USA, Canada, UK, UAE, EU, Australia &amp; New Zealand

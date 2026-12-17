@@ -106,7 +106,7 @@ export async function getEnviaShippingOptions(params: {
       packagingBufferGrams: PACKAGING_BUFFER_GRAMS,
       packagedWeightGrams,
       standard: {
-        label: "Standard Insured (Envia)",
+        label: "Standard Delivery (Envia)",
         cost: stdCost,
         estimatedDays: "5–7 Business Days",
       },
@@ -161,7 +161,7 @@ export async function generateEnviaShipmentLabel(params: {
 }) {
   const isIndia = params.address.countryCode === "IN";
   const carrier = isIndia
-    ? "Blue Dart Air Insured (via Envia)"
+    ? "Blue Dart Air Tracked (via Envia)"
     : "Aramex Priority International (via Envia)";
   const awb = `ENV-${params.address.countryCode}-${Math.floor(
     1000000 + Math.random() * 8999999

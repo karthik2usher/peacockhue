@@ -65,7 +65,7 @@ export function SareeCard({
             {saree.brand}
           </span>
           <span className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider bg-[#134E4A]/90 text-white">
-            1-of-1
+            Single Edition
           </span>
         </div>
 

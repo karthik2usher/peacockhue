@@ -16,7 +16,7 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     name: "India",
     currency: "INR",
     isEuOrUk: false,
-    shippingBanner: "Complimentary Insured Pan-India Delivery • 3–5 Business Days",
+    shippingBanner: "Tracked Pan-India Delivery via Envia • 3–5 Business Days",
     deliveryEstimate: "3–5 Business Days via Blue Dart / Delhivery",
     customsNote: "Inclusive of GST. Zero hidden charges.",
   },
@@ -45,7 +45,7 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     name: "United Kingdom",
     currency: "USD",
     isEuOrUk: true,
-    shippingBanner: "Express Insured Delivery to UK • 5–7 Business Days",
+    shippingBanner: "Express Worldwide Delivery to UK • 5–7 Business Days",
     deliveryEstimate: "5–7 Business Days via Envia / Aramex Express",
     customsNote:
       "UK VAT & import duties, if applicable upon arrival, are borne by the buyer.",
@@ -65,7 +65,7 @@ export const SUPPORTED_COUNTRIES: CountryInfo[] = [
     name: "European Union",
     currency: "USD",
     isEuOrUk: true,
-    shippingBanner: "Express Insured Delivery across EU • 5–8 Business Days",
+    shippingBanner: "Express Worldwide Delivery across EU • 5–8 Business Days",
     deliveryEstimate: "5–8 Business Days via Envia International",
     customsNote:
       "EU VAT & import duties upon customs clearance are borne by the buyer.",

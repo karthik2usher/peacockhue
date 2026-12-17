@@ -94,7 +94,7 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
                       onClick={() => setMegaOpen(false)}
                       className="block py-1 text-xs font-medium text-[#1C1917] hover:text-[#134E4A]"
                     >
-                      All Collectives 1-of-1 Sarees
+                      All Collectives Sarees
                     </Link>
                     <Link
                       href="/collectives?occasion=Casual+Wear"
@@ -156,8 +156,8 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
           </span>
           <div className="flex items-center gap-2 mt-0.5">
             <span className="h-[1px] w-4 bg-[#B08D57]" />
-            <span className="text-[9px] tracking-[0.3em] uppercase text-[#8C6D46]">
-              Pure Silk • 1-of-1 Atelier
+            <span className="text-[9px] tracking-[0.26em] uppercase text-[#8C6D46]">
+              Pure Silk • One Design, One Colour
             </span>
             <span className="h-[1px] w-4 bg-[#B08D57]" />
           </div>

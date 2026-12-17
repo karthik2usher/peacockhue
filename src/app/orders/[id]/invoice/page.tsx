@@ -105,7 +105,7 @@ export default async function OrderInvoicePage({
               </tr>
             )}
             <tr className="border-t border-[#F3ECE1]">
-              <td className="py-3">Insured Shipping ({order.enviaCarrier})</td>
+              <td className="py-3">Envia Shipping ({order.enviaCarrier})</td>
               <td className="py-3">—</td>
               <td className="py-3 text-right">
                 {order.shippingCost === 0

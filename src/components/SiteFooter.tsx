@@ -30,8 +30,8 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
               Woven in India • Draped Across 8 Countries
             </h3>
             <p className="mt-1 text-xs text-[#A8A29E]">
-              Every piece is 100% pure silk, hand-embroidered once, and shipped
-              insured via Envia.
+              Strictly one design per saree and per colour—100% pure silk,
+              hand-embroidered once, and shipped via Envia.
             </p>
           </div>
           <div className="lg:col-span-7 grid grid-cols-4 gap-3">
@@ -64,7 +64,7 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
               Private Atelier List
             </span>
             <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-white">
-              Early Access to New 1-of-1 Silk Drops
+              Early Access to New Single-Edition Silk Drops
             </h3>
             <p className="mt-1 text-xs text-[#D6D3D1]">
               Receive private lookbooks before our 75-piece Collectives &amp;
@@ -108,7 +108,7 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
             PEACOCKHUE
           </h3>
           <p className="text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]">
-            Pure Silk • 1-of-1 Atelier
+            Pure Silk • One Design, One Colour
           </p>
           <p className="text-xs leading-relaxed text-[#A8A29E]">
             Hand-embroidered pure silk sarees across{" "}
@@ -219,7 +219,7 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
             </li>
             <li>
               <Link href="/policies#returns" className="hover:text-white">
-                1-of-1 Return &amp; GDPR Policy
+                Return &amp; GDPR Policy
               </Link>
             </li>
           </ul>
@@ -259,13 +259,13 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Globe2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-              Insured Envia Worldwide Delivery
+              Envia Worldwide Tracked Delivery
             </span>
           </div>
           <div className="flex items-center gap-4">
             <span>
-              © {new Date().getFullYear()} PeacockHue Atelier. All 1-of-1
-              designs reserved.
+              © {new Date().getFullYear()} PeacockHue. Strictly one design per
+              saree &amp; colour.
             </span>
             <Link
               href="/admin"

@@ -406,12 +406,13 @@ export function SareeDetailClient({
                 </span>
               )}
               <span className="text-xs px-2.5 py-1 rounded-full bg-[#134E4A]/10 text-[#134E4A] font-medium">
-                1-of-1 Unique Piece
+                One Design • One Colour
               </span>
             </div>
             <p className="mt-1.5 text-[11px] text-[#57534E]">
-              <strong>What 1-of-1 means:</strong> Only 1 piece exists worldwide—never
-              restocked or repeated, with a 15-minute checkout reservation lock.{" "}
+              <strong>Strictly One Design Per Saree &amp; Colour:</strong> Only 1
+              piece exists worldwide—never restocked or repeated in this or any
+              other colour, with a 15-minute checkout reservation lock.{" "}
               <Link href="/about#guarantee" className="text-[#134E4A] underline">
                 Learn more
               </Link>
@@ -676,7 +677,7 @@ export function SareeDetailClient({
             </span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#134E4A]" />
-              Prepaid Insured Checkout via Razorpay
+              Prepaid Checkout via Razorpay
             </span>
           </div>
         </div>
