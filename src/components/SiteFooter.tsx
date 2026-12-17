@@ -24,7 +24,7 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
           </h4>
           <ul className="space-y-2.5 text-xs text-[#D6D3D1]">
             <li>
-              <Link href="/collections?brand=Collectives" className="hover:text-white">
+              <Link href="/collectives" className="hover:text-white">
                 Peacock Hue Collectives
               </Link>
             </li>
@@ -34,12 +34,12 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
               </Link>
             </li>
             <li>
-              <Link href="/collections?occasion=Casual+Wear" className="hover:text-white">
+              <Link href="/collectives?occasion=Casual+Wear" className="hover:text-white">
                 Casual Wear Silk
               </Link>
             </li>
             <li>
-              <Link href="/collections?occasion=Festive" className="hover:text-white">
+              <Link href="/collectives?occasion=Festive" className="hover:text-white">
                 Festive Silk
               </Link>
             </li>

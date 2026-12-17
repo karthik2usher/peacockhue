@@ -72,14 +72,7 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
             {shopOpen && (
               <div className="absolute left-0 top-full w-60 bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl shadow-xl py-2.5 z-50">
                 <Link
-                  href="/collections"
-                  onClick={() => setShopOpen(false)}
-                  className="block px-4 py-2 text-[11px] hover:bg-[#F3ECE1] hover:text-[#134E4A]"
-                >
-                  All 1-of-1 Sarees
-                </Link>
-                <Link
-                  href="/collections?brand=Collectives"
+                  href="/collectives"
                   onClick={() => setShopOpen(false)}
                   className="block px-4 py-2 text-[11px] font-medium hover:bg-[#F3ECE1] hover:text-[#134E4A]"
                 >
@@ -93,18 +86,25 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
                   Peacock Hue Exclusives
                 </Link>
                 <Link
-                  href="/collections?occasion=Casual+Wear"
+                  href="/collectives?occasion=Casual+Wear"
                   onClick={() => setShopOpen(false)}
                   className="block px-4 py-2 text-[11px] hover:bg-[#F3ECE1] hover:text-[#134E4A]"
                 >
                   Casual Wear Silk
                 </Link>
                 <Link
-                  href="/collections?occasion=Festive"
+                  href="/collectives?occasion=Festive"
                   onClick={() => setShopOpen(false)}
                   className="block px-4 py-2 text-[11px] hover:bg-[#F3ECE1] hover:text-[#134E4A]"
                 >
                   Festive Silk
+                </Link>
+                <Link
+                  href="/collections"
+                  onClick={() => setShopOpen(false)}
+                  className="block px-4 py-2 text-[11px] hover:bg-[#F3ECE1] hover:text-[#134E4A]"
+                >
+                  Search All Sarees
                 </Link>
                 <Link
                   href="/collections?status=sold"
@@ -116,6 +116,13 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
               </div>
             )}
           </div>
+
+          <Link href="/collectives" className="hover:text-[#134E4A] transition">
+            Collectives
+          </Link>
+          <Link href="/exclusives" className="text-[#7C2D12] font-semibold hover:text-[#134E4A] transition">
+            Exclusives
+          </Link>
 
           <div
             className="relative"
@@ -220,10 +227,10 @@ export function SiteHeader({ activeCountry }: { activeCountry: CountryInfo }) {
           <Link href="/collections" onClick={() => setMenuOpen(false)}>
             All 1-of-1 Sarees
           </Link>
-          <Link href="/collections?brand=Collectives" onClick={() => setMenuOpen(false)}>
+          <Link href="/collectives" onClick={() => setMenuOpen(false)}>
             Peacock Hue Collectives
           </Link>
-          <Link href="/collections?brand=Exclusives" onClick={() => setMenuOpen(false)}>
+          <Link href="/exclusives" onClick={() => setMenuOpen(false)} className="text-[#7C2D12] font-semibold">
             Peacock Hue Exclusives
           </Link>
           <Link href="/collections?occasion=Casual+Wear" onClick={() => setMenuOpen(false)}>
