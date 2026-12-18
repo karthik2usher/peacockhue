@@ -78,6 +78,24 @@ export default function FaqPage() {
           );
         })}
       </div>
+
+      <div className="mt-10 rounded-2xl bg-[#F5EFE6] border border-[#D6C7B2] p-6 text-center space-y-3">
+        <h2 className="font-serif text-2xl text-[#1C1917]">
+          Need Help, Order Support, or Have a Query?
+        </h2>
+        <p className="text-xs text-[#57534E]">
+          Connect directly with our Bengaluru support &amp; styling team on
+          WhatsApp for fast answers.
+        </p>
+        <a
+          href="https://wa.me/919800000000?text=Hi%20PeacockHue%20Support%2C%20I%20have%20a%20query%20from%20the%20FAQ%20page."
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block px-6 py-3 rounded-xl bg-[#134E4A] text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#0F3D3E] transition"
+        >
+          Chat on WhatsApp for Support
+        </a>
+      </div>
     </div>
   );
 }

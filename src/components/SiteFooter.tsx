@@ -246,12 +246,22 @@ export function SiteFooter({ activeCountry }: { activeCountry: CountryInfo }) {
             Shipping via Envia to India, USA, Canada, UK, UAE, EU, Australia
             &amp; New Zealand.
           </p>
-          <Link
-            href="/contact"
-            className="inline-block mt-2 px-4 py-2 rounded-lg border border-[#D4AF37]/50 text-[#F3E5AB] text-[11px] uppercase tracking-wider hover:bg-[#D4AF37]/10"
-          >
-            Contact Concierge
-          </Link>
+          <div className="flex flex-wrap gap-2 pt-2">
+            <a
+              href="https://wa.me/919800000000?text=Hi%20PeacockHue%20Support%2C%20I%20have%20a%20query%20and%20need%20help."
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block px-4 py-2 rounded-lg bg-[#134E4A] text-white text-[11px] uppercase tracking-wider font-medium hover:bg-[#0F3D3E]"
+            >
+              WhatsApp Help &amp; Support
+            </a>
+            <Link
+              href="/contact"
+              className="inline-block px-4 py-2 rounded-lg border border-[#D4AF37]/50 text-[#F3E5AB] text-[11px] uppercase tracking-wider hover:bg-[#D4AF37]/10"
+            >
+              Contact Concierge
+            </Link>
+          </div>
         </div>
       </div>
 

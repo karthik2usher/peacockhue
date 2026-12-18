@@ -50,11 +50,19 @@ export default function ContactPage() {
             <Phone className="w-5 h-5 text-[#134E4A] shrink-0 mt-0.5" />
             <div>
               <h3 className="font-serif text-base text-[#1C1917]">
-                Phone &amp; WhatsApp Desk
+                Phone &amp; WhatsApp Help Desk
               </h3>
               <p className="text-[#57534E] mt-1">
                 +91 98000 00000 (Mon–Sat, 10:00 AM – 7:00 PM IST)
               </p>
+              <a
+                href="https://wa.me/919800000000?text=Hi%20PeacockHue%20Support%2C%20I%20have%20a%20query%20and%20need%20help."
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block mt-2.5 px-4 py-2 rounded-lg bg-[#134E4A] text-white text-[11px] font-semibold hover:bg-[#0F3D3E] transition"
+              >
+                Chat on WhatsApp for Queries &amp; Support →
+              </a>
             </div>
           </div>
           <div className="bg-white border border-[#E5DDD0] rounded-2xl p-5 flex items-start gap-3">
